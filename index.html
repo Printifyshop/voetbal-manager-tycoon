@@ -128,13 +128,18 @@ body[data-world="football"]{--surface:#392c5b;--edge:#7662a0}
  body.walking .cameraPad.open{bottom:70px;top:auto!important}
 }
 </style>
-</head>
+<style>
+#footballNav{scrollbar-width:thin}
+#footballNav button{flex:none}
+.panel .pCard button{margin:3px 3px 3px 0}
+.panel .squadRow button{margin:2px 0}
+</style></head>
 <body><canvas id="world" aria-label="Interactieve 3D wereld"></canvas><div class="labels" id="labels"></div><div class="crosshair" id="crosshair" hidden>·</div>
 <header class="top hud"><div class="identity"><div class="badge">⚽</div><div><strong>Voetbal Manager Tycoon</strong><div class="muted" id="day">Dag 1</div></div></div>
 <div class="stats"><div class="stat"><small>Budget</small><b id="cash"></b></div><div class="stat"><small>Capaciteit</small><b id="metric"></b></div><div class="stat"><small>Dagresultaat</small><b id="net"></b></div><div class="stat"><small id="level"></small><div class="xp"><i id="xpbar"></i></div></div></div>
 <div class="actions"><button class="compactMenu" id="compactMenu" aria-expanded="false" aria-label="Beheermenu">☰</button><button id="pause" data-ui="pause" title="Pauze">Ⅱ</button><button id="speed" data-ui="speed" title="Simulatiesnelheid">1×</button><button data-ui="focus" title="Speelveld zonder panelen">◉</button><button data-ui="full" title="Volledig scherm">⛶</button></div></header>
-<nav id="worldNav" aria-label="Spelbeheer" hidden></nav><nav id="footballNav" aria-label="Clubkantoor" hidden><span>CLUBKANTOOR</span><button data-panel="Transfers">⇄ Transfers</button><button data-panel="Team">♟ Selectie</button><button data-panel="Wedstrijden">⚽ Wedstrijden</button><button data-panel="Stadion">🏟 Stadion</button><button data-ui="build">▣ Bouwen</button></nav>
-<nav class="sideTools hud"><button data-panel="Team">♟ Teamoverzicht</button><button data-panel="Transfers">⇄ Transfers</button><button data-panel="Wedstrijden">⚽ Wedstrijden</button><button data-panel="Stadion">🏟 Stadion</button><button data-panel="Overzicht">▤ Overzicht</button><button data-panel="Beheer">⚙ Beheer</button><button data-panel="Personeel">♟ Personeel</button><button data-panel="Ontgrendelen">◇ Levels</button><button data-panel="Meldingen">◉ Meldingen</button><button id="insideBtn" data-ui="inside">▣ Naar binnen</button><button id="exitBtn" data-ui="exit" hidden>↗ Naar buiten</button><button data-panel="Bediening">? Bediening</button><button data-ui="reset">↺ Nieuw spel</button></nav>
+<nav id="worldNav" aria-label="Spelbeheer" hidden></nav><nav id="footballNav" aria-label="Clubkantoor" hidden><span>CLUBKANTOOR</span><button data-panel="Carrière">◈ Carrière</button><button data-panel="Transfers">⇄ Transfers</button><button data-panel="Team">♟ Selectie</button><button data-panel="Wedstrijden">⚽ Wedstrijden</button><button data-panel="Stadion">🏟 Stadion</button><button data-panel="Competitie">▤ Competitie</button><button data-panel="Coaches">♟ Coaches</button><button data-panel="Jeugd">🎓 Jeugd</button><button data-ui="build">▣ Bouwen</button></nav>
+<nav class="sideTools hud"><button data-panel="Carrière">◈ Carrière</button><button data-panel="Competitie">▤ Competitie</button><button data-panel="Coaches">♟ Coaches</button><button data-panel="Team">♟ Teamoverzicht</button><button data-panel="Transfers">⇄ Transfers</button><button data-panel="Wedstrijden">⚽ Wedstrijden</button><button data-panel="Stadion">🏟 Stadion</button><button data-panel="Overzicht">▤ Overzicht</button><button data-panel="Beheer">⚙ Beheer</button><button data-panel="Personeel">♟ Personeel</button><button data-panel="Ontgrendelen">◇ Levels</button><button data-panel="Meldingen">◉ Meldingen</button><button id="insideBtn" data-ui="inside">▣ Naar binnen</button><button id="exitBtn" data-ui="exit" hidden>↗ Naar buiten</button><button data-panel="Bediening">? Bediening</button><button data-ui="reset">↺ Nieuw spel</button></nav>
 <div class="location hud" id="location"></div>
 <aside class="panel hud" id="panel" hidden><div class="panelHeader"><h2 id="panelTitle"></h2><button data-ui="close">✕</button></div><div id="panelBody"></div></aside>
 <div class="help hud">Sleep = draaien · Rechtermuisknop = verschuiven · Wiel = zoom · WASD = bewegen · F = lopen · E = naar binnen</div>
@@ -171,6 +176,13 @@ city:[['desk','Loket','🗂️',600,1,1,1,'counter',25],['seat','Wachtruimte','�
 football:[['desk','Coaches kantoor','📋',1000,1,1,1,'counter',20],['seat','Kleedkamers','👕',1800,2,1,1,'seat',40],['gym','Trainingsruimte','🏋️',2400,2,2,2,'belt',50]]
 };
 INSIDE.market=GAMES.market.items;
+INSIDE.football.push(
+ ['workdesk','Analistenwerkplek','💻',2200,1,1,2,'counter',20],
+ ['meeting','Vergadertafel','📋',3500,2,1,3,'counter',30],
+ ['recovery','Herstelruimte','🩺',6500,2,2,5,'belt',40],
+ ['scout','Scoutingkantoor','🔎',8500,2,2,10,'counter',50]
+);
+
 const PRODUCTS=['Appels','Bananen','Peren','Druiven','Aardbeien','Sinaasappels','Kiwi’s','Mango’s','Ananas','Tomaten','Paprika’s','Komkommers','Sla','Aardappelen','Wortels','Uien','Brood','Melk','Kaas','Yoghurt','Rijst','Pasta','Koffie','Thee','Sap','Water','Koek','Chocolade','Diepvriespizza','IJs','Noten','Kruiden','Saus','Havermout','Bonen','Avocado','Bosbessen','Citroenen','Komkommermix','Biologische appels','Exotisch fruit','Seizoensfruit','Vegetarische maaltijden','Verzorging','Schoonmaak','Babyproducten','Glutenvrij','Importspecialiteiten'];
 const PLAYERS=[['D. Meijer','Spits',18000],['R. Bakker','Keeper',14000],['S. de Vries','Middenvelder',16000],['A. Jansen','Verdediger',15000],['L. Visser','Buitenspeler',20000],['M. Smit','Spits',22000],['N. Bos','Keeper',17000],['T. Groen','Middenvelder',24000]];
 function expansion(id,rows){GAMES[id].items.push(...rows)}
@@ -333,7 +345,7 @@ function roomGeometry(b){
  ground(-ROOMX*RT/2-2,-ROOMZ*RT/2-2,ROOMX*RT+4,ROOMZ*RT+4,-.08,'#566c78');
  for(let x=0;x<ROOMX;x++)for(let z=0;z<ROOMZ;z++){let [a,c]=coords(x,z,true);ground(a+.015,c+.015,RT-.03,RT-.03,0,(x+z)%2?'#c9c8b9':'#d9d7c7')}
  let w=ROOMX*RT,d=ROOMZ*RT;
- let title=GID==='airport'?'CHECK-IN':GID==='market'?'VERSMARKT':GID==='football'?'CLUBHUIS':'GEMEENTE';
+ let title=GID==='airport'?'CHECK-IN':GID==='market'?'VERSMARKT':GID==='football'?'CLUBKANTOOR':'GEMEENTE';
  sign(-w/2+2,2.95,-d/2+.3,title,.095,GID==='market'?'#367849':'#305d78','#fff3d4');
  if(GID==='airport'){sign(-w/2+12,2.95,-d/2+.3,'SECURITY',.085,'#325d78','#f7e3a8');sign(-w/2+22,2.95,-d/2+.3,'GATES',.085,'#325d78','#f7e3a8')}
  if(GID==='market'){sign(-w/2+13,2.95,-d/2+.3,'FRUIT',.085,'#417c4d','#fff3d4');sign(-w/2+22,2.95,-d/2+.3,'KAAS',.085,'#a4733a','#fff3d4')}
@@ -604,10 +616,10 @@ if(GID==='market')for(let o of state.objects.filter(o=>o.id==='store'))seedRoom(
 function save(){try{state.serial=serial;localStorage.setItem('immersive-tycoon-v4-'+GID,JSON.stringify(state))}catch(e){}}
 function log(t){state.logs.unshift('Dag '+state.day+' · '+t);state.logs=state.logs.slice(0,45)}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2400)}
-function level(){let l=1,x=state.xp;while(l<200&&x>=threshold(l)){x-=threshold(l);l++}return l}
-function threshold(l){return 110+Math.floor(18*Math.pow(l,1.65))}
-function progress(){let l=1,x=state.xp;while(l<200&&x>=threshold(l)){x-=threshold(l);l++}return Math.min(1,x/threshold(l))}
-function roomBuilding(){return state.objects.find(o=>o.uid===activeRoom)}
+function threshold(l){return 85+2*l}
+ function level(){let l=1,x=state.xp;while(l<200&&state.day>=l+1&&x>=threshold(l)){x-=threshold(l);l++}return l}
+ function progress(){let l=level(),x=state.xp;for(let i=1;i<l;i++)x-=threshold(i);return l>=200?1:Math.max(0,Math.min(1,x/threshold(l)))}
+ function roomBuilding(){return state.objects.find(o=>o.uid===activeRoom)}
 function objects(inside=!!activeRoom){return inside?roomFor(roomBuilding()).objects:state.objects}
 function dimensions(it,r){return r%2?[it[5],it[4]]:[it[4],it[5]]}
 
@@ -644,17 +656,21 @@ function stats(){
  if(GID==='city'){let homes=state.objects.reduce((n,o)=>n+(['house','tower'].includes(getItem(o.id)?.[7])?getItem(o.id)[8]:0),0);state.pop=Math.round(homes*(.7+state.trust/333));revenue=Math.round(state.pop*65*state.tax/100)}
  if(GID==='market'){let displays=state.objects.filter(o=>o.room).flatMap(o=>o.room.objects);let tills=displays.filter(o=>['checkout','auto','scan'].includes(o.id)).length;throughput=Math.min(250,20+tills*35+state.staff[0]*15);revenue=Math.round(throughput*25*(.5+state.stock/200)*(1+state.products.length*.012))}
  if(GID==='airport'){let terminals=state.objects.filter(o=>getItem(o.id)?.[7]==='terminal');let inside=terminals.flatMap(o=>o.room?.objects||[]);let desks=inside.filter(o=>['checkin','selfcheck'].includes(o.id)).length,security=inside.filter(o=>['security','fast','expresssec'].includes(o.id)).length,runways=state.objects.filter(o=>getItem(o.id)?.[7]==='runway').reduce((n,o)=>n+getItem(o.id)[4]/7,0);throughput=Math.min(runways*100,desks*45+state.staff[0]*25,security*110);revenue=Math.round(throughput*30+Math.min(state.fleet,state.routes.length)*850)}
- if(GID==='football'){throughput=state.objects.reduce((a,o)=>a+(['stadium','stand'].includes(getItem(o.id)?.[7])?getItem(o.id)[8]*(1+(o.upgrade||0)*.25):0),0);revenue=Math.round(throughput*3+commercial*.5)}
+ if(GID==='football'){throughput=state.objects.reduce((a,o)=>a+(['stadium','stand'].includes(getItem(o.id)?.[7])?getItem(o.id)[8]*(1+(o.upgrade||0)*.25):0),0);throughput+=Math.max(0,stadiumCapacity()-800);revenue=Math.round(throughput*3+commercial*.5);
+ if(state.career){wages+=state.career.coaches.reduce((n,p)=>n+p.wage,0)+Object.values(state.career.pros).reduce((n,p)=>n+p.wage,0)+1980}
+ }
  return {cap,staff,wages,maint,revenue,throughput,net:revenue-wages-maint};
 }
-function tick(){if(paused)return;let a=stats();state.day++;state.cash+=a.net;state.xp+=12+Math.min(25,state.objects.length*.5)+a.staff*.5;
+function tick(){if(paused)return;let a=stats();state.day++;state.cash+=a.net;state.xp+=threshold(Math.min(199,state.day-1))+10+Math.min(10,a.staff*.5);
+ if(state.day%10===0){log('Mijlpaal bereikt · dag '+state.day);state.xp+=100}
+ 
  if(GID==='market')state.stock=Math.max(0,state.stock-3+state.staff[1]);
  if(GID==='city'){let schools=state.objects.filter(o=>o.id==='school').length;state.trust=Math.max(0,Math.min(100,state.trust+(schools+state.staff[0]*2+state.staff[1]*2>=state.pop/200?1:-2)-(state.tax>18?2:0)))}
  if(state.day%6===0){let ev=G.events[Math.floor(state.day/6-1)%G.events.length];state.issues.unshift({text:ev,day:state.day});state.issues=state.issues.slice(0,12);log(ev)}
  state.history.push(state.cash);state.history=state.history.slice(-60);save();refreshHUD();if(panel==='Overzicht')renderPanel();
 }
-let timer;function schedule(){clearInterval(timer);timer=setInterval(tick,6000/speed)}
-function refreshHUD(){let a=stats();$('crosshair').hidden=!cam.fp;$('location').textContent=activeRoom?G.inside:'Buitenterrein · 48 × 48 kavels';$('cash').textContent=money(state.cash);$('day').textContent='Dag '+state.day;$('level').textContent='Niveau '+level();$('xpbar').style.width=progress()*100+'%';$('metric').textContent=GID==='city'?num(state.pop)+' inwoners':GID==='football'?num(a.throughput)+' plaatsen':num(a.throughput)+(GID==='airport'?' passagiers':' klanten');$('net').textContent=money(a.net)+' / dag';$('speed').textContent=speed+'×';$('pause').textContent=paused?'▶':'Ⅱ';$('insideBtn').hidden=!!activeRoom||GID==='city';$('exitBtn').hidden=!activeRoom;$('walk').classList.toggle('on',cam.fp);$('grid').classList.toggle('on',showGrid)}
+let timer;function schedule(){clearInterval(timer);timer=setInterval(tick,180000/speed)}
+function refreshHUD(){let a=stats();$('crosshair').hidden=!cam.fp;$('location').textContent=activeRoom?G.inside:'Buitenterrein · 48 × 48 kavels';$('cash').textContent=money(state.cash);$('day').textContent='Dag '+state.day+' / 100';$('level').textContent='Niveau '+level()+' / 200';$('xpbar').style.width=progress()*100+'%';$('metric').textContent=GID==='city'?num(state.pop)+' inwoners':GID==='football'?num(a.throughput)+' plaatsen':num(a.throughput)+(GID==='airport'?' passagiers':' klanten');$('net').textContent=money(a.net)+' / dag';$('speed').textContent=speed+'×';$('pause').textContent=paused?'▶':'Ⅱ';$('insideBtn').hidden=!!activeRoom||GID==='city';$('exitBtn').hidden=!activeRoom;$('walk').classList.toggle('on',cam.fp);$('grid').classList.toggle('on',showGrid)}
 function refresh(){refreshHUD();renderDock();renderPanel();save()}
 function renderDock(){let inside=!!activeRoom,items=listItems(inside);if(!items.some(it=>it[0]===selected))selected=items[0][0];
  $('dockItems').innerHTML=items.map(it=>{let lock=level()<it[6];return '<button class="builditem '+(selected===it[0]&&tool==='build'?'on':'')+'" data-build="'+it[0]+'" '+(lock?'disabled':'')+'><span class="ic">'+it[2]+'</span><span>'+it[1]+'</span><small>'+(lock?'Niveau '+it[6]:money(it[3]))+'</small></button>'}).join('');
@@ -671,10 +687,13 @@ function openPanel(p){panel=panel===p?'':p;renderPanel()}
 function renderPanel(){let el=$('panel');el.hidden=!panel;if(!panel)return;let h='',a=stats();
  const card=(title,body)=>'<div class="pCard"><h3>'+title+'</h3>'+body+'</div>';
  const btn=(act,label,extra='')=>'<button data-act="'+act+'" '+extra+'>'+label+'</button>';
- if(GID==='football'&&['Team','Transfers','Wedstrijden'].includes(panel))h=footballPanel(panel);
+ if(GID==='football'&&['Team','Transfers','Wedstrijden','Carrière','Competitie','Coaches','Jeugd'].includes(panel))h=footballPanel(panel);
  if(GID==='football'&&panel==='Stadion'){
  let stadiums=state.objects.filter(o=>['stadium','stand','pitch'].includes(getItem(o.id)?.[7]));
- h=card('Stadionbezoek','<p>Bekijk het veld, de tribunes en de trainingsvelden. Uitbreidingen zijn optioneel.</p>')+
+ let c=ensureCareer(),cost=stadiumCost();
+ h=card('Stadionontwikkeling','<p><b>'+num(stadiumCapacity())+' plaatsen</b> · uitbreiding '+c.tier+'/25</p><p>Volgende uitbreiding vanaf niveau '+(1+c.tier*3)+'.</p>'+btn('careerStadium','Breid stadion uit · '+money(cost),c.tier>=25||level()<1+c.tier*3||state.cash<cost?'disabled':''))+
+ card('Clubkantoor','<p>Bezoek het clubhuis en richt werkplekken in. Elke scoutingwerkplek verlaagt transferkosten met 2%, tot 8%.</p>'+btn('careerOffice','Open clubkantoor'))+
+ card('Stadionbezoek','<p>Bekijk het veld, de tribunes en de trainingsvelden.</p>')+
  stadiums.map(o=>{let it=getItem(o.id);return card(it[2]+' '+it[1],'<p>Kavel '+o.x+' · '+o.z+' · uitbreiding '+(o.upgrade||0)+'/5</p>'+btn('visit:'+o.uid,'Bekijk in 3D')+' '+btn('upgrade:'+o.uid,'Breid uit · '+money(Math.round(it[3]*.5)),(o.upgrade||0)>=5?'disabled':''))}).join('')+
  card('Nieuw bouwen',btn('stadiumBuild','Open bouwmodus'));
  }
@@ -695,7 +714,7 @@ function renderPanel(){let el=$('panel');el.hidden=!panel;if(!panel)return;let h
  card('Transfermarkt',PLAYERS.map(([n,pos,c],i)=>'<div class="line"><span>'+n+' · '+pos+'</span>'+btn('player:'+i,state.players.includes(i)?'Getekend':money(c),state.players.includes(i)?'disabled':'')+'</div>').join(''))}
  }
  if(panel==='Ontgrendelen'){
- h=card('Voortgang','<div class="line"><b>Niveau '+level()+'</b><span>'+Math.round(progress()*100)+'%</span></div><div class="bar"><i style="width:'+progress()*100+'%"></i></div><p>Bouwen en beheren leveren ervaring op. Nieuwe functies komen vrij op hogere niveaus.</p>');
+ h=card('Voortgang','<div class="line"><b>Niveau '+level()+'</b><span>'+Math.round(progress()*100)+'%</span></div><div class="bar"><i style="width:'+progress()*100+'%"></i></div><p>Een speldag duurt 3 minuten op 1×. Elk niveau vraagt ervaring en minstens één volgende speldag. Speel door tot dag 100 en verder.</p>');
  if(GID==='market')h+=card('Productcatalogus',PRODUCTS.map((n,i)=>{let l=i<4?1:Math.floor(i/2)+1;return '<div class="line"><span>'+n+' <small>Lv '+l+'</small></span>'+btn('product:'+i,state.products.includes(i)?'Actief':money(1200+i*220),state.products.includes(i)||level()<l?'disabled':'')+'</div>'}).join(''));
  h+=card('Ontgrendelkalender',listItems(!!activeRoom).map(it=>'<div class="line"><span>'+it[2]+' '+it[1]+'</span><b>'+(level()>=it[6]?'Beschikbaar':'Lv '+it[6])+'</b></div>').join(''));
  }
@@ -705,6 +724,7 @@ function renderPanel(){let el=$('panel');el.hidden=!panel;if(!panel)return;let h
  $('panelTitle').textContent=panel;$('panelBody').innerHTML=h;
 }
 function action(v){let [a,b]=v.split(':'),i=+b;
+ if(GID==='football'&&a.startsWith('career')){careerAction(a,b);return}
  if(a==='visit'){
  let o=state.objects.find(o=>o.uid===b);if(!o)return;
  let it=getItem(o.id),[w,d]=dimensions(it,o.rot||0),[x,z]=coords(o.x+w/2,o.z+d/2);
@@ -821,7 +841,8 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
  case 'reset':if(confirm('Alle voortgang wissen en opnieuw beginnen?')){state=fresh();serial=state.serial;activeRoom=null;panel='';dirty=true;selected='';cam.fp=false;cam.target=[0,0,0];cam.dist=75;refresh()}break;
  }}});
 document.addEventListener('input',e=>{if(e.target.id==='tax'){state.tax=+e.target.value;$('taxval').textContent=state.tax+'%';refreshHUD();save()}});
-document.addEventListener('change',e=>{if(e.target.id==='tactic'){state.tactic=+e.target.value;save()}});
+document.addEventListener('change',e=>{if(e.target.id==='tactic'){state.tactic=+e.target.value;save()}
+ if(e.target.id==='careerRole'){careerRole=e.target.value;careerPage=0;renderPanel()}});
 
 function rayAt(clientX,clientY){let r=canvas.getBoundingClientRect(),nx=((clientX-r.left)/r.width*2-1)*canvas.width/canvas.height/1.65,ny=(1-(clientY-r.top)/r.height*2)/1.65;return norm(add(basis.forward,add(mul(basis.right,nx),mul(basis.up,ny))))}
 function hitObject(cx,cy){
@@ -872,65 +893,210 @@ function footballState(){
  state.matchRecords??=[];state.opponents??={};state.pending??=null;state.wins??=0;
  state.lineup??=BASE_SQUAD.map((_,i)=>'base'+i);
 }
-function footballPanel(name){
- footballState();
- const card=(title,body)=>'<div class="pCard"><h3>'+title+'</h3>'+body+'</div>';
- const button=(act,label,disabled=false)=>'<button data-act="'+act+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
-
- if(name==='Team'){
-  let roster=BASE_SQUAD.map(([n,pos,r],i)=>['base'+i,n,pos,r]).concat(state.players.map(i=>['sign'+i,PLAYERS[i][0],PLAYERS[i][1],70+i*2]));
-  let starters=roster.filter(p=>state.lineup.includes(p[0])),avg=starters.length?Math.round(starters.reduce((a,p)=>a+p[3],0)/starters.length):0;
-  return card('Wedstrijdselectie · '+starters.length+'/11','<p>Gemiddelde kracht: <b>'+avg+'</b>. Kies eerst een speler uit de basis om ruimte te maken voor een wissel.</p>')+
-  card('Spelers & opstelling',roster.map(([key,n,pos,r])=>'<div class="squadRow"><span><b>'+n+'</b><small>'+pos+' · '+(state.lineup.includes(key)?'Basis':'Wissel')+'</small></span><span class="rating">'+r+'</span>'+button('lineup:'+key,state.lineup.includes(key)?'Naar wissel':'In basis')+'</div>').join(''))+
-  card('Trainersstaf','<div class="line"><span>Hoofdcoaches</span><b>'+state.staff[0]+'</b></div><p>Coaches ondersteunen de wedstrijdvoorbereiding.</p>'+button('hire:0','Coach huren · '+money(360)));
- }
-
- if(name==='Transfers')return card('Transfermarkt','<p>Onderteken spelers voor je selectie. Hun kracht telt mee tijdens wedstrijden.</p>'+PLAYERS.map(([n,pos,c],i)=>'<div class="squadRow"><span><b>'+n+'</b><small>'+pos+' · kracht '+(70+i*2)+'</small></span>'+button('player:'+i,state.players.includes(i)?'Getekend':money(c),state.players.includes(i))+'</div>').join(''));
- if(name==='Wedstrijden'){
-  let p=state.pending;
-  let live=p?card('Live wedstrijd','<div class="scoreboard"><small>'+p.minute+"' · LIVE</small><b>"+p.home+' – '+p.away+'</b><small>'+p.opponent+'</small></div><div class="bar"><i style="width:'+p.minute/90*100+'%"></i></div>'):
-  card('Wedstrijd spelen','<p>Kies een vriendschappelijke wedstrijd of een uitdaging met fictief spelbudget. De tegenstander legt hetzelfde bedrag in. Bij winst ontvang je de hele pot, bij verlies vervalt je inleg. Bij gelijkspel krijgt ieder zijn inleg terug.</p>'+
-  '<label for="stake">Jouw inleg</label><select id="stake"><option value="0">Vriendschappelijk · € 0</option>'+[1000,2500,5000,10000,25000,50000,100000].map(n=>'<option value="'+n+'" '+(n>state.cash?'disabled':'')+'>'+money(n)+'</option>').join('')+'</select>'+
-  button('challenge','Start wedstrijd'));
-  return live+card('Wedstrijdstatistieken','<div class="line"><span>Gespeeld</span><b>'+state.round+'</b></div><div class="line"><span>Gewonnen</span><b>'+state.wins+'</b></div>')+
-  card('Wedstrijdarchief',state.matchRecords.length?state.matchRecords.map(r=>'<div class="squadRow"><span><b>'+r.score+'</b><small>'+r.opponent+' · '+r.result+'</small></span><span class="rating">'+(r.stake?money(r.change):'Vriendschappelijk')+'</span></div>').join(''):'<p>Speel een wedstrijd om het archief te vullen.</p>');
- }
- return '';
+const FIRST_NAMES=['Milan','Daan','Noah','Finn','Lucas','Sam','Rayan','Jesse','Alex','Liam','Robin','Jules','Niels','Ibrahim','Timo','Adam','Olivier','Mees','Sem','Yassin','Bram','Joeri','Levi','Dylan'];
+const LAST_NAMES=['de Jong','Bakker','Smit','Visser','Meijer','Bos','Jansen','van Dijk','Mulder','de Boer','Kok','Vos','Peters','Dekker','Brouwer','Kramer','Hendriks','Kuiper','Willems','Vermeer','van Leeuwen','van Loon','Hoekstra','Wolters','Dijkstra','Jacobs','Hermans','Voskamp','Koster','Maas','Groot','Steen'];
+const POSITIONS=['Keeper','Rechtsback','Centraal','Centraal','Linksback','Middenveld','Middenveld','Buitenspeler','Spits','Spits'];
+const TOWNS=['Noordhaven','Rivierstad','Oranjepark','Duinwijk','Bosmeer','Zilverdam','Westerveld','Oosterbrug','Veenstad','Zuidpoort','Havenzicht','Bergveen','Waterdam','Lindenstad','Kustwijk','Groenbeek'];
+const SPECIALTIES=['Hoofdcoach','Aanval','Verdediging','Conditie','Jeugd','Keeperstraining'];
+let careerPage=0,careerRole='Alle';
+function seeded(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function personName(n){return FIRST_NAMES[Math.floor(seeded(n+2)*FIRST_NAMES.length)]+' '+LAST_NAMES[Math.floor(seeded(n+57)*LAST_NAMES.length)]}
+function clubName(i,season){return ['FC ','SV ','VV ','Sportclub '][(i+season)%4]+TOWNS[(i*3+season)%TOWNS.length]+(season>1?' '+season:'')}
+function careerState(){
+ if(state.career)return state.career;
+ state.career={season:1,matchday:0,tier:0,pros:{},coaches:[],table:[],archive:[],officeUp:0};
+ return state.career;
 }
-function startFootballMatch(stake=0){
- footballState();if(state.pending)return toast('Er loopt al een wedstrijd.');
- if(!Number.isFinite(stake)||stake<0||state.cash<stake)return toast('Onvoldoende spelbudget.');
- if(state.lineup.length<11)return toast('Vul eerst de basisopstelling aan tot 11 spelers.');
- let opponents=['SV Rivierstad','VV Oranjepark','Sportclub Duinwijk','FC Noordhaven'].filter(n=>n!==['FC Noordhaven','SV Rivierstad','VV Oranjepark','Sportclub Duinwijk'][state.club]);
- let opponent=opponents[state.round%opponents.length],balance=state.opponents[opponent]??150000;
- if(stake>balance)return toast('De tegenstander heeft onvoldoende spelbudget.');
- state.cash-=stake;state.opponents[opponent]=balance-stake;
- state.pending={opponent,stake,minute:0,home:0,away:0};panel='Wedstrijden';log('Wedstrijd tegen '+opponent+' gestart.');save();renderPanel();refreshHUD();
+function makeTable(c){
+ return [{name:['FC Noordhaven','SV Rivierstad','VV Oranjepark','Sportclub Duinwijk'][state.club]||'Jouw club',user:true,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+ ...Array.from({length:11},(_,i)=>({name:clubName(i,c.season),user:false,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}))];
 }
-function footballMinute(){
- if(GID!=='football'||paused||!state.pending)return;
- let p=state.pending;p.minute=Math.min(90,p.minute+10);
- let ratings=state.lineup.map(k=>k.startsWith('base')?BASE_SQUAD[+k.slice(4)]?.[2]||60:70+(+k.slice(4))*2);
- let avg=ratings.reduce((a,b)=>a+b,0)/Math.max(1,ratings.length);
- let strength=Math.max(-.1,Math.min(.25,(avg-63)*.012+state.staff[0]*.012));
- if(Math.random()<.22+strength+(state.tactic===1?.035:0))p.home++;
- if(Math.random()<.23-(state.tactic===2?.045:0))p.away++;
- if(p.minute>=90){
- let result=p.home>p.away?'Gewonnen':p.home===p.away?'Gelijkspel':'Verloren',change=0;
+function ensureCareer(){
+ footballState();let c=careerState();if(!c.table.length)c.table=makeTable(c);return c;
+}
+function stadiumCapacity(){let c=state.career;return Math.min(120000,Math.round(800*Math.pow(1.22,c?.tier||0)/50)*50)}
+function stadiumCost(){let c=careerState(),now=stadiumCapacity(),next=Math.min(120000,Math.round(800*Math.pow(1.22,c.tier+1)/50)*50);return Math.round((25000+(next-now)*95)/1000)*1000}
+function marketWindow(){let c=careerState();return (c.season-1)*1000+Math.floor((state.day-1)/10)}
+function marketOffers(){
+ let win=marketWindow(),lvl=level();
+ return Array.from({length:40},(_,i)=>{
+  let n=win*113+i*7+1000,quality=Math.min(99,55+Math.floor(lvl*.27)+Math.floor(seeded(n+3)*17));
+  let price=Math.round((5500+Math.pow(Math.max(0,quality-52),2)*220)*(1+Math.min(8,careerState().season*.035))*(1-officeScouting()*.02)/500)*500;
+  return {id:'p'+win+'_'+i,name:personName(n),pos:POSITIONS[i%POSITIONS.length],rating:quality,price,wage:Math.round(price*.012/10)*10,club:clubName(i%11,careerState().season),window:win};
+ });
+}
+function coachOffers(){
+ let win=marketWindow();
+ return Array.from({length:12},(_,i)=>{
+  let n=win*97+i*11+50000,rating=Math.min(99,58+Math.floor(level()*.23)+Math.floor(seeded(n)*20));
+  return {id:'c'+win+'_'+i,name:personName(n),role:SPECIALTIES[i%6],rating,fee:Math.round((2500+(rating-50)*1100)/100)*100,wage:Math.round((100+(rating-50)*38)/10)*10};
+ });
+}
+function careerRoster(){
+ let c=careerState();
+ return BASE_SQUAD.map(([name,pos,rating],i)=>({id:'base'+i,name,pos,rating,wage:180}))
+ .concat(state.players.map(i=>({id:'sign'+i,name:PLAYERS[i][0],pos:PLAYERS[i][1],rating:70+i*2,wage:250})),Object.values(c.pros));
+}
+function coachImpact(role){
+ let c=careerState(),p=c.coaches.find(q=>q.role===role);return p?Math.max(0,p.rating-50)/100:0;
+}
+function officeScouting(){
+ let club=state.objects.find(o=>getItem(o.id)?.[7]==='club');
+ return Math.min(4,club?.room?.objects.filter(o=>['desk','workdesk','scout'].includes(o.id)).length||0);
+}
+function youthProspects(){
+ let win=marketWindow(),boost=coachImpact('Jeugd')*12;
+ return Array.from({length:5},(_,i)=>{
+  let n=win*131+i*19+90000,rating=Math.min(92,Math.round(48+level()*.20+seeded(n)*15+boost));
+  return {id:'y'+win+'_'+i,name:personName(n),pos:POSITIONS[(i*3+win)%POSITIONS.length],rating,price:Math.round((2500+rating*75)/100)*100,wage:Math.round((70+rating*2)/10)*10,club:'Jeugdacademie'};
+ });
+}
+function careerStrength(){
+ let c=careerState(),roster=careerRoster().filter(p=>state.lineup.includes(p.id));
+ let avg=roster.reduce((n,p)=>n+p.rating,0)/Math.max(1,roster.length);
+ return Math.max(35,Math.min(99,avg+Math.min(3,state.staff[0]||0)+c.coaches.reduce((n,p)=>n+(p.role==='Hoofdcoach'?1:.45)*Math.max(0,p.rating-55)/15,0)));
+}
+function leagueSort(c){return [...c.table].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf)}
+function leagueResult(a,b,ga,gb){
+ a.p++;b.p++;a.gf+=ga;a.ga+=gb;b.gf+=gb;b.ga+=ga;
+ if(ga>gb){a.w++;a.pts+=3;b.l++}else if(ga<gb){b.w++;b.pts+=3;a.l++}else{a.d++;b.d++;a.pts++;b.pts++}
+}
+function completeLeagueMatch(p){
+ let c=ensureCareer(),op=c.table.find(t=>t.name===p.opponent)||c.table[1];
+ leagueResult(c.table[0],op,p.home,p.away);
+ // Other clubs play one fixture per round. Rotate the bye among the 11 rivals.
+ let rivals=c.table.slice(1).filter(t=>t!==op);
+ for(let i=0;i<rivals.length;i+=2){
+  let a=rivals[i],b=rivals[i+1],n=c.season*10000+c.matchday*100+i;
+  if(b)leagueResult(a,b,Math.floor(seeded(n+1)*4),Math.floor(seeded(n+2)*4));
+ }
+ c.matchday++;state.round++;state.xp+=60;
+ let result=p.home>p.away?'Gewonnen':p.home===p.away?'Gelijkspel':'Verloren';
+ if(result==='Gewonnen')state.wins++;
+ let reward=(result==='Gewonnen'?12000:result==='Gelijkspel'?6000:3500)*(1+Math.floor((c.season-1)/3));
+ state.cash+=reward;
+ let change=0;
  if(p.stake){if(result==='Gewonnen'){state.cash+=p.stake*2;change=p.stake}
  else if(result==='Gelijkspel'){state.cash+=p.stake;state.opponents[p.opponent]+=p.stake}
  else{state.opponents[p.opponent]+=p.stake*2;change=-p.stake}}
- else state.cash+=2500;
- if(result==='Gewonnen')state.wins++;state.round++;state.xp+=45;
- let score=p.home+' – '+p.away;state.matches.unshift(score);state.matches=state.matches.slice(0,20);
- state.matchRecords.unshift({score,opponent:p.opponent,result,stake:p.stake,change});state.matchRecords=state.matchRecords.slice(0,40);
- log(score+' tegen '+p.opponent+' · '+result);state.pending=null;toast('Wedstrijd afgelopen · '+score);
+ let score=p.home+' – '+p.away;
+ state.matches.unshift(score);state.matches=state.matches.slice(0,20);
+ state.matchRecords.unshift({score,opponent:p.opponent,result,stake:p.stake,change});state.matchRecords=state.matchRecords.slice(0,60);
+ log(score+' tegen '+p.opponent+' · '+result+' · premie '+money(reward));
+ if(c.matchday>=22){
+  let rank=leagueSort(c).findIndex(t=>t.user)+1,prize=(13-rank)*15000*(1+Math.floor((c.season-1)/3));
+  state.cash+=prize;c.archive.unshift({season:c.season,rank,prize});c.archive=c.archive.slice(0,50);
+  c.season++;c.matchday=0;c.table=makeTable(c);state.xp+=250;
+  log('Seizoen afgerond · plaats '+rank+' · premie '+money(prize));
  }
- save();refreshHUD();if(panel==='Wedstrijden')renderPanel();
 }
-function initFootball(){if(GID!=='football')return;footballState();$('footballNav').hidden=false;document.body.classList.add('footballMode');setInterval(footballMinute,1000)}
+function footballPanel(name){
+ let c=ensureCareer();
+ const card=(title,body)=>'<div class="pCard"><h3>'+title+'</h3>'+body+'</div>';
+ const button=(act,label,disabled=false)=>'<button data-act="'+act+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+ const row=(title,sub,action)=>'<div class="squadRow"><span><b>'+title+'</b><small>'+sub+'</small></span>'+action+'</div>';
+ if(name==='Carrière'){
+  let rank=leagueSort(c).findIndex(t=>t.user)+1;
+  return card('Seizoen '+c.season,'<p>Speel 22 competitiewedstrijden per seizoen. Daarna begint een nieuwe competitie.</p><div class="bar"><i style="width:'+c.matchday/22*100+'%"></i></div><p>Speeldag '+c.matchday+'/22 · plaats '+rank+'/12</p>')+
+  card('Clubdoelen','<p>Wedstrijdkracht <b>'+Math.round(careerStrength())+'</b> · Stadion <b>'+num(stadiumCapacity())+' plaatsen</b></p>'+button('careerOpen:Transfers','Bekijk transfers')+button('careerOpen:Coaches','Zoek coaches')+button('careerOpen:Jeugd','Bekijk jeugd')+button('careerOpen:Wedstrijden','Speel wedstrijd'))+
+  card('Seizoensarchief',c.archive.length?c.archive.map(a=>row('Seizoen '+a.season,'Plaats '+a.rank+' · premie '+money(a.prize),'')).join(''):'<p>Je eerste seizoen is begonnen.</p>');
+ }
+ if(name==='Competitie'){
+  return card('Competitie · seizoen '+c.season,'<p>Speeldag '+c.matchday+'/22 · 12 clubs</p>'+leagueSort(c).map((t,i)=>row((i+1)+'. '+t.name+(t.user?' · jouw club':''),t.p+' gespeeld · '+t.w+' W · '+t.d+' G · '+t.l+' V · '+t.gf+'-'+t.ga,'<b class="rating">'+t.pts+' pt</b>')).join(''))+
+  card('Volgende wedstrijd','<p>Jouw tegenstander is '+c.table[1+c.matchday%11].name+'.</p>'+button('careerOpen:Wedstrijden','Naar wedstrijd'));
+ }
+ if(name==='Team'){
+  let roster=careerRoster(),starters=roster.filter(p=>state.lineup.includes(p.id));
+  return card('Basis · '+starters.length+'/11','<p>Wedstrijdkracht <b>'+Math.round(careerStrength())+'</b>. Haal eerst iemand uit de basis om een wissel op te stellen.</p>')+
+  card('Selectie',roster.map(p=>row(p.name,p.pos+' · kracht '+p.rating+' · '+money(p.wage)+'/dag · '+(state.lineup.includes(p.id)?'Basis':'Wissel'),button('careerLineup:'+p.id,state.lineup.includes(p.id)?'Naar wissel':'In basis')+(c.pros[p.id]?button('careerSell:'+p.id,'Verkoop'):''))).join(''));
+ }
+ if(name==='Transfers'){
+  let offers=marketOffers().filter(p=>careerRole==='Alle'||p.pos===careerRole),pages=Math.max(1,Math.ceil(offers.length/8));careerPage=Math.min(careerPage,pages-1);
+  return card('Transfermarkt','<p>Nieuwe aanbiedingen elke 10 speldagen. Beschikbaar budget <b>'+money(state.cash)+'</b>.</p><label>Positie <select id="careerRole">'+['Alle',...new Set(POSITIONS)].map(p=>'<option '+(p===careerRole?'selected':'')+'>'+p+'</option>').join('')+'</select></label>')+
+  card('Aanbiedingen · '+(careerPage+1)+'/'+pages,offers.slice(careerPage*8,careerPage*8+8).map(p=>row(p.name,p.pos+' · kracht '+p.rating+' · '+p.club+' · loon '+money(p.wage)+'/dag',button('careerSign:'+p.id,c.pros[p.id]?'Getekend':money(p.price),!!c.pros[p.id]||state.cash<p.price))).join('')+
+  button('careerPage:prev','Vorige',careerPage===0)+button('careerPage:next','Volgende',careerPage>=pages-1));
+ }
+ if(name==='Jeugd'){
+  return card('Jeugdacademie','<p>Nieuwe talenten verschijnen elke 10 speldagen. Een jeugdcoach verhoogt hun startniveau.</p>'+youthProspects().map(p=>row(p.name,p.pos+' · kracht '+p.rating+' · loon '+money(p.wage)+'/dag',button('careerYouth:'+p.id,c.pros[p.id]?'Getekend':money(p.price),!!c.pros[p.id]||state.cash<p.price))).join(''));
+ }
+ if(name==='Coaches'){
+  return card('Trainersstaf',c.coaches.length?c.coaches.map(p=>row(p.name,p.role+' · kracht '+p.rating+' · '+money(p.wage)+'/dag',button('careerFire:'+p.id,'Ontsla'))).join(''):'<p>Nog geen gespecialiseerde coaches in dienst.</p>')+
+  card('Specialismen','<p>Hoofdcoach versterkt de ploeg. Aanval helpt kansen creëren, verdediging en keeperstraining beperken tegengoals, conditie helpt in de slotfase en jeugdtraining verbetert talenten.</p>')+card('Beschikbare coaches',coachOffers().map(p=>row(p.name,p.role+' · kracht '+p.rating+' · '+money(p.wage)+'/dag',button('careerCoach:'+p.id,c.coaches.some(q=>q.id===p.id)?'In dienst':c.coaches.some(q=>q.role===p.role)?'Rol bezet':money(p.fee),c.coaches.some(q=>q.role===p.role)||state.cash<p.fee))).join(''));
+ }
+ if(name==='Wedstrijden'){
+  let p=state.pending,op=c.table[1+c.matchday%11];
+  let main=p?card('Live wedstrijd','<div class="scoreboard"><small>'+p.minute+"' · LIVE</small><b>"+p.home+' – '+p.away+'</b><small>'+p.opponent+'</small></div><div class="bar"><i style="width:'+p.minute/90*100+'%"></i></div>'+button('careerSim','Speel resterende minuten versneld')):
+  card('Speeldag '+(c.matchday+1),' <p>Jouw club tegen '+op.name+' · kracht '+opponentStrength(c,op)+'</p><label>Speelinleg <select id="stake"><option value="0">Vriendschappelijk · € 0</option>'+[1000,5000,10000,25000,50000,100000].map(n=>'<option value="'+n+'" '+(n>state.cash?'disabled':'')+'>'+money(n)+'</option>').join('')+'</select></label>'+button('challenge','Start wedstrijd'));
+  return main+card('Tactiek','<select id="tactic">'+['Gebalanceerd','Aanvallend','Verdedigend'].map((n,i)=>'<option value="'+i+'" '+(state.tactic===i?'selected':'')+'>'+n+'</option>').join('')+'</select>')+
+  card('Wedstrijdarchief',state.matchRecords.length?state.matchRecords.map(r=>row(r.score,r.opponent+' · '+r.result,'')).join(''):'<p>Speel je eerste wedstrijd.</p>');
+ }
+ return '';
+}
+function opponentStrength(c,op){return Math.min(99,60+Math.floor(Math.log2(c.season+1)*4)+(c.table.indexOf(op)*3+c.season)%10)}
+function careerAction(a,b){
+ let c=ensureCareer();
+ if(a==='careerOpen'){panel=b;careerPage=0;careerRole='Alle';renderPanel();return}
+ if(a==='careerPage'){careerPage=Math.max(0,careerPage+(b==='next'?1:-1));renderPanel();return}
+ if(a==='careerLineup'){
+  if(!careerRoster().some(p=>p.id===b))return;
+  if(state.lineup.includes(b))state.lineup=state.lineup.filter(k=>k!==b);
+  else if(state.lineup.length<11)state.lineup.push(b);else return toast('De basis heeft al 11 spelers.');
+ }
+ if(a==='careerYouth'){
+  let p=youthProspects().find(p=>p.id===b);if(!p||c.pros[b]||state.cash<p.price)return toast('Talent niet beschikbaar.');
+  state.cash-=p.price;c.pros[b]=p;state.xp+=35;log(p.name+' uit de jeugdacademie getekend.');
+ }
+ if(a==='careerSign'){
+  let p=marketOffers().find(p=>p.id===b);if(!p||c.pros[b]||state.cash<p.price)return toast('Transfer niet beschikbaar.');
+  state.cash-=p.price;c.pros[b]=p;state.xp+=35;log(p.name+' aangetrokken.');
+ }
+ if(a==='careerSell'){
+  let p=c.pros[b];if(!p||state.pending)return toast('Verkoop nu niet mogelijk.');
+  if(state.lineup.includes(b))return toast('Haal de speler eerst uit de basis.');
+  state.cash+=Math.round(p.price*.75);delete c.pros[b];log(p.name+' verkocht.');
+ }
+ if(a==='careerCoach'){
+  let p=coachOffers().find(p=>p.id===b);if(!p||c.coaches.some(q=>q.role===p.role)||state.cash<p.fee)return toast('Deze rol is bezet of de coach is niet beschikbaar.');
+  state.cash-=p.fee;c.coaches.push(p);log(p.name+' aangesteld als '+p.role+'.');
+ }
+ if(a==='careerFire'){c.coaches=c.coaches.filter(p=>p.id!==b)}
+ if(a==='careerStadium'){
+  let cost=stadiumCost();if(c.tier>=25||level()<1+c.tier*3||state.cash<cost)return toast('Uitbreiding nog niet beschikbaar.');
+  state.cash-=cost;c.tier++;state.xp+=60;
+  let stadium=state.objects.find(o=>getItem(o.id)?.[7]==='stadium');if(stadium)stadium.upgrade=Math.min(5,Math.floor(c.tier/4));
+  dirty=true;log('Stadion uitgebreid naar '+num(stadiumCapacity())+' plaatsen.');
+ }
+ if(a==='careerOffice'){
+  let club=state.objects.find(o=>getItem(o.id)?.[7]==='club');if(club){enter(club);return}
+  return toast('Bouw eerst een clubhuis.');
+ }
+ if(a==='careerSim'){if(paused)return toast('Hervat eerst de simulatie.');for(let i=0;i<95&&state.pending;i++)footballMinute(true);refresh();return}
+ refresh();
+}
+function startFootballMatch(stake=0){
+ let c=ensureCareer();if(state.pending)return toast('Er loopt al een wedstrijd.');
+ if(state.lineup.length!==11)return toast('Vul de basis aan tot 11 spelers.');
+ if(!Number.isFinite(stake)||stake<0||state.cash<stake)return toast('Onvoldoende spelbudget.');
+ let op=c.table[1+c.matchday%11],balance=state.opponents[op.name]??Math.max(150000,stadiumCapacity()*8);
+ if(stake>balance)return toast('Tegenstander heeft onvoldoende spelbudget.');
+ state.cash-=stake;state.opponents[op.name]=balance-stake;
+ state.pending={opponent:op.name,stake,minute:0,home:0,away:0};panel='Wedstrijden';log('Wedstrijd tegen '+op.name+' gestart.');save();renderPanel();refreshHUD();
+}
+function footballMinute(quiet=false){
+ if(GID!=='football'||paused||!state.pending)return;
+ let c=ensureCareer(),p=state.pending;p.minute=Math.min(90,p.minute+(quiet?1:speed));
+ let op=c.table.find(t=>t.name===p.opponent)||c.table[1],diff=careerStrength()-opponentStrength(c,op);
+ let attack=Math.max(.025,Math.min(.24,.09+diff*.006+(state.tactic===1?.018:0)+coachImpact('Aanval')*.025+(p.minute>60?coachImpact('Conditie')*.018:0)));
+ let defend=Math.max(.025,Math.min(.24,.09-diff*.006-(state.tactic===2?.018:0)-coachImpact('Verdediging')*.02-coachImpact('Keeperstraining')*.02));
+ if(Math.random()<attack/5)p.home++;
+ if(Math.random()<defend/5)p.away++;
+ if(p.minute>=90){completeLeagueMatch(p);state.pending=null;if(!quiet)toast('Wedstrijd afgelopen · '+p.home+' – '+p.away)}
+ if(!quiet){save();refreshHUD();if(panel==='Wedstrijden'&&p.minute%5===0)renderPanel()}
+}
 
-initMoving();refresh();initFootball();if(GID==='market'){enter(state.objects.find(o=>o.id==='store'));if(activeRoom)walkToggle()}requestAnimationFrame(frame);
+function initFootball(){if(GID!=='football')return;footballState();$('footballNav').hidden=false;document.body.classList.add('footballMode');ensureCareer();setInterval(footballMinute,1000)}
+
+initMoving();refresh();schedule();initFootball();if(GID==='market'){enter(state.objects.find(o=>o.id==='store'));if(activeRoom)walkToggle()}requestAnimationFrame(frame);
 $('fold').addEventListener('click',()=>{$('dock').classList.toggle('collapsed');$('fold').textContent=$('dock').classList.contains('collapsed')?'⌃':'⌄'});
 </script>
 
