@@ -44,17 +44,109 @@ body.focus .restore{display:block}
  .cameraPad.open{top:calc(84px + env(safe-area-inset-top))}
  .dockItems{max-height:23dvh}.builditem .ic{font-size:14px}
 }
-</style></head>
+</style>
+<style>
+[hidden]{display:none!important}
+:root{--surface:#233748;--edge:#476273}
+body[data-world="city"]{--surface:#20453e;--edge:#417969;background:linear-gradient(#88bbc7,#b9d8b6)}
+body[data-world="market"]{--surface:#604333;--edge:#a5724b;background:linear-gradient(#f4c27e,#f8dfac)}
+body[data-world="airport"]{--surface:#203f62;--edge:#48779c;background:linear-gradient(#779fce,#c4dcea)}
+body[data-world="football"]{--surface:#392c5b;--edge:#7662a0;background:linear-gradient(#a5a4d1,#c8d8d0)}
+.hud{background:color-mix(in srgb,var(--surface) 93%,#101a23);border-color:var(--edge)}
+.panel .pCard{border-color:var(--edge)}
+#footballNav{display:none}
+body.footballMode #footballNav{display:flex;position:fixed;z-index:4;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);align-items:center;gap:6px;padding:8px;border:1px solid #7662a0;background:#30234e;border-radius:16px;box-shadow:0 6px 20px #19122566;max-width:calc(100vw - 12px);overflow:auto}
+#footballNav span{font-size:10px;letter-spacing:.13em;color:#d9c8ff;font-weight:800;white-space:nowrap;padding:0 6px}
+#footballNav button{background:#473669;border-color:#7963a3;font-size:14px;padding:9px 12px}
+#footballNav button:first-of-type{background:#cbbaff;color:#261a42;font-weight:800}
+body.footballMode:not(.clubBuild) #dock{display:none}
+body.footballMode .panel{bottom:65px}
+body.footballMode .touchConfirm{bottom:110px}
+body.footballMode .sideTools{z-index:5}
+@media(max-width:700px){#footballNav span{display:none}#footballNav button{font-size:12px;padding:8px;white-space:nowrap}body.footballMode #footballNav{width:calc(100vw - 12px);justify-content:flex-start;gap:4px;padding:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style>
+.compactMenu{display:block}
+.sideTools{display:none!important}
+body.menuOpen .sideTools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));max-height:55dvh;overflow:auto;z-index:5}
+#worldNav:not([hidden]){position:fixed;right:10px;top:82px;display:flex;gap:5px;z-index:3;max-width:75vw;overflow:auto;padding:5px;border-radius:12px;background:var(--surface);border:1px solid var(--edge)}
+#worldNav button{background:var(--surface);border-color:var(--edge);font-size:13px;padding:7px 10px}
+body.footballMode .sideTools:not(.unused){top:82px}
+body:not(.footballMode) .panel{z-index:6}
+body[data-world="market"]{--surface:#604333;--edge:#a5724b}
+body[data-world="city"]{--surface:#20453e;--edge:#417969}
+body[data-world="airport"]{--surface:#203f62;--edge:#48779c}
+body[data-world="football"]{--surface:#392c5b;--edge:#7662a0}
+@media(max-width:900px),(pointer:coarse){
+ #worldNav:not([hidden]){top:100px;right:6px;max-width:calc(100vw - 72px)}
+ #worldNav button{padding:6px;font-size:12px;white-space:nowrap}
+ .touchCamera{right:auto;left:6px;top:calc(58px + env(safe-area-inset-top))}
+ .cameraPad.open{right:auto;left:6px;top:calc(100px + env(safe-area-inset-top))}
+ .worldlabel,.help,.location{display:none!important}
+ body.walking .cameraPad.open{top:auto;bottom:115px;left:10px;grid-template-columns:repeat(3,44px)}
+ body.walking .cameraPad button{min-height:44px}
+}
+</style>
+<style>
+.squadRow{gap:7px;flex-wrap:wrap}.squadRow span:first-child{flex:1;min-width:105px}
+#panel .squadRow button{font-size:12px;padding:6px 9px;min-height:36px}
+</style>
+<style>
+@media(max-width:700px),(max-height:500px) and (orientation:landscape){
+ .top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:4px 5px;padding:5px 8px!important;align-items:center}
+ .top .identity{grid-column:1;grid-row:1;min-width:0}
+ .top .identity strong{font-size:clamp(13px,3.8vw,17px)!important;white-space:normal;overflow-wrap:anywhere}
+ .top .identity .muted{display:none}
+ .top .actions{grid-column:2;grid-row:1;display:flex;gap:3px}
+ .top .actions button{min-width:28px;min-height:32px;padding:3px 4px}
+ .top .stats{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:7px;border-top:1px solid #ffffff25;padding-top:3px}
+ .top .stats .stat{display:block!important;min-width:0}
+ .top .stats .stat:nth-child(3){display:none!important}
+ .top .stats .stat small{font-size:9px}
+ .top .stats .stat b{font-size:12px}
+ .top .xp{height:3px}
+ .sideTools,body.footballMode .sideTools:not(.unused),.panel{top:91px!important}
+ .touchCamera{top:91px!important;left:6px;right:auto}
+ .cameraPad.open{top:130px!important;left:6px;right:auto}
+ #worldNav:not([hidden]){top:91px!important;right:6px}
+ body.walking .cameraPad.open{top:auto!important;bottom:110px;left:8px}
+ .dockHead .actions button[data-ui="build"],.dockHead .actions button[data-ui="demolish"],.dockHead .actions button[data-ui="rotate"],.dockHead .actions button[data-ui="grid"],.dockHead .actions button[data-ui="view"]{display:none}
+ .dock.touchOpen .dockHead .actions button{display:block}
+ .dockHead .actions{justify-content:space-between}
+ .dockHead .actions button[data-ui="walk"]{background:var(--surface);border-color:var(--edge)}
+ body.footballMode .panel{bottom:62px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .top{display:flex!important;gap:5px;padding:3px 6px!important}
+ .top .stats{border:0;padding:0;gap:5px}
+ .top .stats .stat:nth-child(2){display:none!important}
+ .sideTools,body.footballMode .sideTools:not(.unused),.panel{top:48px!important}
+ .touchCamera,#worldNav:not([hidden]){top:48px!important}
+ .cameraPad.open{top:86px!important}
+ body.walking .cameraPad.open{bottom:70px;top:auto!important}
+}
+</style>
+</head>
 <body><canvas id="world" aria-label="Interactieve 3D wereld"></canvas><div class="labels" id="labels"></div><div class="crosshair" id="crosshair" hidden>·</div>
 <header class="top hud"><div class="identity"><div class="badge">⚽</div><div><strong>Voetbal Manager Tycoon</strong><div class="muted" id="day">Dag 1</div></div></div>
 <div class="stats"><div class="stat"><small>Budget</small><b id="cash"></b></div><div class="stat"><small>Capaciteit</small><b id="metric"></b></div><div class="stat"><small>Dagresultaat</small><b id="net"></b></div><div class="stat"><small id="level"></small><div class="xp"><i id="xpbar"></i></div></div></div>
 <div class="actions"><button class="compactMenu" id="compactMenu" aria-expanded="false" aria-label="Beheermenu">☰</button><button id="pause" data-ui="pause" title="Pauze">Ⅱ</button><button id="speed" data-ui="speed" title="Simulatiesnelheid">1×</button><button data-ui="focus" title="Speelveld zonder panelen">◉</button><button data-ui="full" title="Volledig scherm">⛶</button></div></header>
-<nav class="sideTools hud"><button data-panel="Team">♟ Teamoverzicht</button><button data-panel="Transfers">⇄ Transfers</button><button data-panel="Wedstrijden">⚽ Wedstrijden</button><button data-panel="Overzicht">▤ Overzicht</button><button data-panel="Beheer">⚙ Beheer</button><button data-panel="Personeel">♟ Personeel</button><button data-panel="Ontgrendelen">◇ Levels</button><button data-panel="Meldingen">◉ Meldingen</button><button id="insideBtn" data-ui="inside">▣ Naar binnen</button><button id="exitBtn" data-ui="exit" hidden>↗ Naar buiten</button><button data-panel="Bediening">? Bediening</button><button data-ui="reset">↺ Nieuw spel</button></nav>
+<nav id="worldNav" aria-label="Spelbeheer" hidden></nav><nav id="footballNav" aria-label="Clubkantoor" hidden><span>CLUBKANTOOR</span><button data-panel="Transfers">⇄ Transfers</button><button data-panel="Team">♟ Selectie</button><button data-panel="Wedstrijden">⚽ Wedstrijden</button><button data-panel="Stadion">🏟 Stadion</button><button data-ui="build">▣ Bouwen</button></nav>
+<nav class="sideTools hud"><button data-panel="Team">♟ Teamoverzicht</button><button data-panel="Transfers">⇄ Transfers</button><button data-panel="Wedstrijden">⚽ Wedstrijden</button><button data-panel="Stadion">🏟 Stadion</button><button data-panel="Overzicht">▤ Overzicht</button><button data-panel="Beheer">⚙ Beheer</button><button data-panel="Personeel">♟ Personeel</button><button data-panel="Ontgrendelen">◇ Levels</button><button data-panel="Meldingen">◉ Meldingen</button><button id="insideBtn" data-ui="inside">▣ Naar binnen</button><button id="exitBtn" data-ui="exit" hidden>↗ Naar buiten</button><button data-panel="Bediening">? Bediening</button><button data-ui="reset">↺ Nieuw spel</button></nav>
 <div class="location hud" id="location"></div>
 <aside class="panel hud" id="panel" hidden><div class="panelHeader"><h2 id="panelTitle"></h2><button data-ui="close">✕</button></div><div id="panelBody"></div></aside>
 <div class="help hud">Sleep = draaien · Rechtermuisknop = verschuiven · Wiel = zoom · WASD = bewegen · F = lopen · E = naar binnen</div>
 <section class="dock hud" id="dock"><div class="dockHead"><div><strong id="dockTitle">Bouwcatalogus</strong> <small id="coordinates">Kies een kavel</small></div><div class="actions"><button class="compactBuild" id="compactBuild" aria-expanded="false">▤ Bouwlijst</button><button data-ui="build">▣ Bouw</button><button data-ui="inspect">◎ Bekijk</button><button data-ui="demolish">✕ Sloop</button><button data-ui="rotate">⟳ Draai</button><button id="grid" data-ui="grid">▦ Raster</button><button id="walk" data-ui="walk">♙ Lopen</button><button data-ui="view">⌂ Overzicht</button><button id="fold">⌄</button></div></div><div class="dockItems" id="dockItems"></div></section>
 <button class="restore" data-ui="focus">◉ Toon bediening</button><div class="toast" id="toast" role="status"></div><div class="fatal hud" id="fatal" hidden><h2>3D is niet beschikbaar</h2><p>Open dit spel in een browser met WebGL en hardwareversnelling.</p></div>
+<button class="touchCamera" id="cameraToggle" type="button">Camera</button>
+<div class="cameraPad hud" id="cameraPad">
+<button data-key="KeyW" aria-label="Vooruit">↑</button><button data-key="KeyA" aria-label="Links">←</button><button data-key="KeyD" aria-label="Rechts">→</button>
+<button data-key="KeyS" aria-label="Achteruit">↓</button><button data-zoom="0.8" aria-label="Inzoomen">+</button><button data-zoom="1.25" aria-label="Uitzoomen">−</button>
+</div>
+<div class="touchConfirm hud" id="touchConfirm" hidden><span id="touchPosition"></span><button id="touchCancel">Annuleer</button><button id="touchPlace">Plaats</button></div>
+
 <script>const GID='football';
 const GAMES={
 city:{title:'Stad Tycoon',accent:'#55e1ad',icon:'🏙️',unit:'Stad',inside:'Gemeentelijke gebouwen',startTax:9,items:[
@@ -93,7 +185,7 @@ GAMES.market.items.push(...[
 INSIDE.airport.push(['selfcheck','Zelf check-in','🖥️',2600,1,1,3,'counter',70],['expresssec','Express controle','⚡',6500,2,1,10,'security',130],['travelator','Loopband','🧳',8500,3,1,20,'belt',180],['premium','Premium lounge','🛋️',12000,3,2,35,'seat',200],['smartgate','Slimme gate','🚪',16000,2,2,60,'counter',300]);
 GAMES.airport.initial=[['runway',14,13],['runway',14,17],['taxi',16,19],['taxi',18,19],['taxi',20,19],['taxi',22,19],['terminal',19,21],['terminal',19,26],['hangar',15,22],['tower',24,21],['parking',24,25],['gate',22,27],['hangar',14,26]];
 
-const canvas=document.getElementById('world'), gl=canvas.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:false});
+const canvas=document.getElementById('world'), gl=canvas.getContext('webgl',{antialias:!matchMedia('(pointer:coarse)').matches,alpha:true,preserveDrawingBuffer:false,powerPreference:'low-power'});
 if(!gl){document.getElementById('fatal').hidden=false;throw Error('WebGL ontbreekt')}
 const V=(x,y,z)=>[x,y,z],add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,n)=>a.map(v=>v*n),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>mul(a,1/(Math.hypot(...a)||1));
 const colCache={};function color(hex){return colCache[hex]??=(hex.match(/\w\w/g)||[]).map(v=>parseInt(v,16)/255)}
@@ -129,12 +221,31 @@ function plane(x,z){
  box(x-1.55,.65,z-.06,.5,.7,.12,'#488eb7');for(let i=0;i<8;i++)box(x-1+i*.29,.61,z+.22,.14,.12,.02,'#527b96');
 }
 function stand(x,z,w,d){for(let k=0;k<4;k++){box(x,.12+k*.35,z+k*d/4,w,.3,d/4,['#b1b8b8','#d0d2cc','#a9b5b8','#929fa8'][k]);for(let j=0;j<Math.floor(w/.55);j++)box(x+.12+j*.55,.42+k*.35,z+.1+k*d/4,.38,.18,Math.max(.15,d/4-.18),j%3?'#5c82b6':'#e6b65c')}}
+
 function stadium(x,z,w,d,upgrade=0){
- pitch(x+w*.17,z+d*.2,w*.66,d*.6);
- stand(x,z,w,d*.18);stand(x,z+d*.82,w,d*.18);
- box(x,.1,z+d*.2,w*.15,1.3,d*.6,'#a9b4b8');box(x+w*.85,.1,z+d*.2,w*.15,1.3,d*.6,'#a9b4b8');
- for(let k=0;k<upgrade;k++){let yy=1.5+k*.55;box(x,yy,z,w,.18,.5,'#b3c2c6');box(x,yy,z+d-.5,w,.18,.5,'#b3c2c6');for(let j=0;j<Math.floor(w/.55);j++){box(x+j*.55+.08,yy+.18,z,.36,.15,.45,'#6589bb');box(x+j*.55+.08,yy+.18,z+d-.45,.36,.15,.45,'#dfad62')}}
- for(let xx of [x+.2,x+w-.2]){box(xx,0,z+.1,.12,3,.12,'#71818c');box(xx-.3,3,z,.7,.35,.3,'#e6eadf')}
+ let fx=x+w*.17,fz=z+d*.2,fw=w*.66,fd=d*.6;
+ pitch(fx,fz,fw,fd);
+ for(let side=0;side<2;side++){
+  for(let tier=0;tier<4+upgrade;tier++){
+   let step=d*.18/(4+upgrade),zz=side?z+d-(tier+1)*step:z+tier*step,yy=.12+(4+upgrade-tier)*.27;
+   box(x, .05,zz,w,yy,step,'#a9b5b8');
+   for(let j=0;j<Math.floor(w/.58);j++){
+    if(j%9===4)continue;
+    let xx=x+.12+j*.58,col=j%3?'#597eaf':'#a48bd0',front=side?zz:zz+step-.1,back=side?zz+step-.08:zz;
+    box(xx,yy+.05,front,.38,.12,.17,col);
+    box(xx,yy+.16,back,.38,.26,.08,col);
+   }
+  }
+  for(let tier=0;tier<3+upgrade;tier++){
+   let step=w*.15/(3+upgrade),xx=side?x+w-(tier+1)*step:x+tier*step,yy=.15+(3+upgrade-tier)*.25;
+   box(xx,.05,fz,step,yy,fd,'#a9b5b8');
+   for(let j=0;j<Math.floor(fd/.58);j++){
+    if(j%9===4)continue;
+    let zz=fz+.1+j*.58,back=side?xx+step-.08:xx;
+    box(xx,yy+.05,zz,step,.12,.37,'#6889b4');box(back,yy+.16,zz,.08,.26,.37,'#6889b4');
+   }
+  }
+ }
 }
 function rack(x,z,w,d,kind){
  let cold=kind==='cold',fruit=kind==='fruit',bread=kind==='bread';
@@ -233,26 +344,102 @@ function roomGeometry(b){
  if(GID==='airport'||GID==='market'){for(let x=-w/2+1;x<w/2-1;x+=8){box(x,0,-d/2+.25,.32,3.8,.34,'#a9b5b4');box(x,3.65,-d/2+.2,.65,.24,.5,'#81979c')}}
  if(cam.fp){box(-w/2,4.1,-d/2,w,.15,d,'#e1e2d9');box(w/2-.2,0,-d/2,.2,4.1,d,'#c8d0cc');box(-w/2,0,d/2-.2,w*.42,4.1,.2,'#c8d0cc');box(w*.12,0,d/2-.2,w*.38,4.1,.2,'#c8d0cc');for(let x=-w/2+2;x<w/2-2;x+=4)for(let z=-d/2+2;z<d/2-2;z+=4)box(x,4.02,z,1.8,.06,.65,'#fff2cb')}
  for(let o of roomFor(b).objects){let it=getItem(o.id,true);if(!it)continue;let [x,z]=coords(o.x,o.z,true),ww=(o.rot%2?it[5]:it[4])*RT-.35,dd=(o.rot%2?it[4]:it[5])*RT-.35;object(it[7],x+.17,z+.17,ww,dd,0,o.upgrade||0,true)}
- for(let i=0;i<5;i++){let x=-w/2+2+(i*5.7)%(w-4),z=-d/2+3+(i*3.1)%(d-5);person(x,z,['#527fa6','#bd6952','#8a78a6'][i%3])}
+
 }
-function rebuild(){
+function rebuildRoom(){
  verts=[];if(activeRoom){let b=state.objects.find(o=>o.uid===activeRoom);if(b){seedRoom(b);roomGeometry(b)}}
  else{
  let extent=W*T,origin=-extent/2;ground(-700,-700,1400,1400,-.15,'#749b65');ground(origin,origin,extent,extent,0,'#83ad72');
  if(showGrid){for(let i=0;i<=W;i++){let q=origin+i*T;ground(q,origin,.035,extent,.018,'#709665');ground(origin,q,extent,.035,.018,'#709665')}}
  if(GID==='market'){ground(-40,-28,80,56,.025,'#8a9a91')}
  if(GID==='airport'){let [ax,az]=coords(13,20);ground(ax,az,17*T,10*T,.025,'#a1aaa5');for(let i=0;i<8;i++){ground(ax+i*8,az+.3,.07,10*T-.6,.035,'#c6c6ab')}}
- for(let o of state.objects){let it=getItem(o.id);if(!it)continue;let [x,z]=coords(o.x,o.z),w=(o.rot%2?it[5]:it[4])*T-.32,d=(o.rot%2?it[4]:it[5])*T-.32;if(GID==='city'&&it[7]==='road'){ground(x,z,T,T,.06,'#58636b');if(o.x%5===0&&o.z%5!==0)ground(x+T/2,z+.8,.07,2.1,.085,'#dedec3');else ground(x+.8,z+T/2,2.1,.07,.085,'#dedec3')}
+ for(let o of state.objects){let it=getItem(o.id);if(!it)continue;let [x,z]=coords(o.x,o.z),w=(o.rot%2?it[5]:it[4])*T-.32,d=(o.rot%2?it[4]:it[5])*T-.32;if(GID==='city'&&it[7]==='road'){ground(x,z,T,T,.06,'#58636b');if(o.x%5===0&&o.z%5!==0)ground(x+T/2,z+.8,.07,2.1,.085,'#dedec3');else ground(x+.8,z+T/2,2.1,.07,.085,'#dedec3');
+    if((o.x+o.z)%5===0){box(x+.25,.05,z+.25,.09,2.4,.09,'#526568');box(x+.18,2.43,z+.18,.4,.14,.4,'#ecd39c')}
+   }
  else if(['runway','taxi','parking'].includes(it[7]))object(it[7],x,z,w+.32,d+.32,Number(o.uid)||0);
  else object(it[7],x+.16,z+.16,w,d,Number(o.uid)||0,o.upgrade||0)}
  if(GID==='airport'){
- for(let o of state.objects.filter(o=>getItem(o.id)?.[7]==='runway')){let [x,z]=coords(o.x,o.z);groundPlane(x+itWidth('runway')*.55,z+T*.8)}
+ 
  for(let i=0;i<8;i++){let [x,z]=coords(12+i*2,26);person(x+.5,z+.5,['#597fa2','#c5805c'][i%2])}
  }
  if(GID==='football'){for(let o of state.objects.filter(o=>o.id==='pitch')){let [x,z]=coords(o.x,o.z);for(let i=0;i<10;i++)person(x+2+(i*1.7)%9,z+1+(i*2.1)%5,i%2?'#557cb2':'#df9f4f')}}
  if(GID==='city'){for(let i=0;i<12;i++){let [x,z]=coords(15+i*1.5,20);box(x,.05,z,.1,2.5,.1,'#586d71');box(x-.2,2.55,z-.15,.6,.16,.4,'#e1c98d')}for(let i=0;i<12;i++){let [x,z]=coords(17+i%8,22+Math.floor(i/8)*4);if(!occupied(17+i%8,22+Math.floor(i/8)*4,false))person(x+1.5,z+1.5,['#557ca0','#b5714e'][i%2])}}
  }
  verts=new Float32Array(verts);vertexCount=verts.length/6;gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);dirty=false;
+}
+
+let worldChunks=new Map(),baseSignature='',roomMode=false;
+function uploadGeometry(data,buf){gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)}
+function rebuild(){
+ invalidateSpatial();
+ if(activeRoom){rebuildRoom();roomMode=true;baseSignature="";return}
+ roomMode=false;
+ let sig=[showGrid,GID].join('/');
+ if(sig!==baseSignature){
+  verts=[];
+ let extent=W*T,origin=-extent/2;ground(-700,-700,1400,1400,-.15,'#749b65');ground(origin,origin,extent,extent,0,'#83ad72');
+ if(showGrid){for(let i=0;i<=W;i++){let q=origin+i*T;ground(q,origin,.035,extent,.018,'#709665');ground(origin,q,extent,.035,.018,'#709665')}}
+ if(GID==='market'){ground(-40,-28,80,56,.025,'#8a9a91')}
+ if(GID==='airport'){let [ax,az]=coords(13,20);ground(ax,az,17*T,10*T,.025,'#a1aaa5');for(let i=0;i<8;i++){ground(ax+i*8,az+.3,.07,10*T-.6,.035,'#c6c6ab')}}
+
+  if(GID==='airport'){let [ax,az]=coords(12,12);ground(ax,az,19*T,10*T,.02,'#a4a9ac')}
+  if(GID==='football'){let [ax,az]=coords(16,16);ground(ax,az,13*T,15*T,.018,'#638e63')}
+  // Terrain is shared by every chunk.
+  let data=new Float32Array(verts);vertexCount=data.length/6;uploadGeometry(data,buffer);verts=[];baseSignature=sig;
+ }
+ let groups=new Map();
+ for(let o of state.objects){
+  let key=Math.floor(o.x/8)+','+Math.floor(o.z/8);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(o);
+ }
+ for(let [key,ch] of worldChunks)if(!groups.has(key)){gl.deleteBuffer(ch.buf);worldChunks.delete(key)}
+ for(let [key,arr] of groups){
+  let signature=arr.map(o=>[o.uid,o.id,o.x,o.z,o.rot||0,o.upgrade||0].join(':')).join('|'),old=worldChunks.get(key);
+  if(old&&old.signature===signature)continue;
+  verts=[];
+  for(let o of arr){
+   let it=getItem(o.id);if(!it)continue;
+   let [cw,cd]=dimensions(it,o.rot||0),[x,z]=coords(o.x,o.z),w=cw*T-.32,d=cd*T-.32;
+   if(GID==='city'&&it[7]==='road'){ground(x,z,T,T,.06,'#58636b');ground(x+.8,z+T/2,2.1,.07,.085,'#dedec3');
+    if((o.x+o.z)%5===0){box(x+.25,.05,z+.25,.09,2.4,.09,'#526568');box(x+.18,2.43,z+.18,.4,.14,.4,'#ecd39c')}
+   }
+   else if(['road','runway','taxi','parking'].includes(it[7]))object(it[7],x,z,w+.32,d+.32,Number(o.uid)||0);
+   else object(it[7],x+.16,z+.16,w,d,Number(o.uid)||0,o.upgrade||0);
+   if(it[7]==='pitch'||it[7]==='stadium'){
+    let gx=x+w/2,gz=z+d/2,fw=it[7]==='stadium'?w*.66:w,fd=it[7]==='stadium'?d*.6:d;
+    goals(gx-fw/2,gz-fd/2,fw,fd);
+   }
+   
+  }
+  let data=new Float32Array(verts),buf=old?.buf||gl.createBuffer();uploadGeometry(data,buf);
+  let [cx,cz]=key.split(',').map(Number),[x,z]=coords(cx*8+4,cz*8+4);
+  worldChunks.set(key,{buf,count:data.length/6,signature,center:[x,4,z],radius:31});
+ }
+ verts=[];dirty=false;
+}
+function bindGeometry(buf){gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(locP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locC,3,gl.FLOAT,false,24,12)}
+function drawWorld(){
+ bindGeometry(buffer);gl.drawArrays(gl.TRIANGLES,0,vertexCount);
+ if(activeRoom)return;
+ for(let ch of worldChunks.values()){
+  let rel=sub(ch.center,basis.eye),depth=dot(rel,basis.forward),r=ch.radius,aspect=canvas.width/Math.max(1,canvas.height);
+  if(depth < -r || Math.abs(dot(rel,basis.right))>Math.max(0,depth)*aspect/1.65+r*1.7 || Math.abs(dot(rel,basis.up))>Math.max(0,depth)/1.65+r*1.7)continue;
+  bindGeometry(ch.buf);gl.drawArrays(gl.TRIANGLES,0,ch.count);
+ }
+ bindGeometry(buffer);
+}
+function goals(x,z,w,d){
+ let y=.12,gz=z+d*.5,half=Math.min(d*.17,1.3);
+ for(let side=0;side<2;side++){
+  let xx=side?x+w-.12:x+.05,back=xx+(side?.55:-.55);
+  for(let zz of [gz-half,gz+half]){
+   box(xx,y,zz,.07,1.05,.07,'#f3f1df');box(Math.min(xx,back),y+.96,zz,Math.abs(back-xx),.055,.055,'#e1e3d9');
+  }
+  box(xx,y+1.02,gz-half,.07,.07,half*2,'#f4f2df');
+  for(let j=0;j<=4;j++)box(back,y,gz-half+j*half/2,.025,.96,.025,'#c8d2c9');
+  for(let j=0;j<3;j++)box(back,y+.22+j*.3,gz-half,.025,.025,half*2,'#c8d2c9');
+ }
 }
 function groundPlane(x,z){let start=verts.length;plane(x,z);for(let i=start;i<verts.length;i+=6){verts[i]=x+(verts[i]-x)*1.8;verts[i+1]*=1.8;verts[i+2]=z+(verts[i+2]-z)*1.8}}
 function itWidth(id){return getItem(id)?.[4]*T||4}
@@ -272,36 +459,128 @@ function pick(clientX,clientY){let r=canvas.getBoundingClientRect(),nx=((clientX
  if(x<0||z<0||x>=(inside?ROOMX:W)||z>=(inside?ROOMZ:W))return null;return {x,z};
 }
 let hoverCell=null;
+const mobileMode=matchMedia('(pointer:coarse)').matches||innerWidth<700;
 function frame(now){
- let dpr=Math.min(devicePixelRatio||1,2),w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);
+ requestAnimationFrame(frame);
+ if(document.hidden){frame.last=now;return}
+ if(frame.last&&now-frame.last<(mobileMode?32:15))return;
+ let dpr=Math.min(devicePixelRatio||1,mobileMode?1.2:1.75),w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
  if(dirty)rebuild();
  let dt=Math.min(.05,(now-(frame.last||now))/1000);frame.last=now;moveCamera(dt);
- gl.clearColor(.69,.81,.86,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);camera();gl.uniform3f(U.shift,0,0,0);gl.drawArrays(gl.TRIANGLES,0,vertexCount);
- if(!activeRoom&&GID==='airport'&&movingCount){gl.bindBuffer(gl.ARRAY_BUFFER,movingBuffer);gl.vertexAttribPointer(locP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locC,3,gl.FLOAT,false,24,12);
- for(let j=0;j<3;j++){let t=(now/24000+j/3)%1,x=-150+t*300,z=-65+j*52,y=14+Math.sin(t*Math.PI)*15;gl.uniform3f(U.shift,x,y,z);gl.drawArrays(gl.TRIANGLES,0,movingCount)}
- gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.vertexAttribPointer(locP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locC,3,gl.FLOAT,false,24,12);
+ gl.clearColor(.69,.81,.86,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);camera();gl.uniform3f(U.shift,0,0,0);drawWorld();
+
+ if(!activeRoom&&GID==='airport'&&movingCount){
+  let strips=state.objects.filter(o=>getItem(o.id)?.[7]==='runway'&&!(o.rot%2));
+  gl.bindBuffer(gl.ARRAY_BUFFER,movingBuffer);gl.vertexAttribPointer(locP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locC,3,gl.FLOAT,false,24,12);
+  for(let j=0;j<Math.min(3,strips.length);j++){
+   let o=strips[j],it=getItem(o.id),[x,z]=coords(o.x,o.z),t=(now/22000+j*.31)%1;
+   let runway=it[4]*T,progress=Math.min(1,Math.max(0,(t-.15)/.7)),px=x+2+progress*(runway-4);
+   let altitude=t<.15?( .15-t)*35:t>.85?(t-.85)*70:0;
+   gl.uniform3f(U.shift,px,altitude,z+it[5]*T/2);gl.drawArrays(gl.TRIANGLES,0,movingCount);
+  }
+  bindGeometry(buffer);gl.uniform3f(U.shift,0,0,0);
  }
  if(peopleCount){
  gl.bindBuffer(gl.ARRAY_BUFFER,peopleBuffer);gl.vertexAttribPointer(locP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locC,3,gl.FLOAT,false,24,12);
- if(activeRoom){for(let j=0;j<4;j++){let t=(now/12000+j/4)%1,x=-ROOMX*RT/2+2+t*(ROOMX*RT-4),z=ROOMZ*RT/2-2-j*.45;gl.uniform3f(U.shift,x,0,z);gl.drawArrays(gl.TRIANGLES,0,peopleCount)}}
- else if(GID==='city'||GID==='airport'){for(let j=0;j<5;j++){let t=(now/18000+j/5)%1;gl.uniform3f(U.shift,-30+t*60,0,12+j*.6);gl.drawArrays(gl.TRIANGLES,0,peopleCount)}}
+ if(activeRoom){for(let p of roomPeople(now)){gl.uniform3f(U.shift,p[0],0,p[1]);gl.drawArrays(gl.TRIANGLES,0,peopleCount)}}
+ else if(GID==='city'||GID==='airport'){for(let p of outsidePeople(now)){gl.uniform3f(U.shift,p[0],.07,p[1]);gl.drawArrays(gl.TRIANGLES,0,peopleCount)}}
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.vertexAttribPointer(locP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locC,3,gl.FLOAT,false,24,12);gl.uniform3f(U.shift,0,0,0);
  }
  if(typeof drawHighlight==='function')drawHighlight();
  if(typeof updateLabels==='function')updateLabels(now);
- requestAnimationFrame(frame);
 }
 
+
+
+let outsideRoute=null;
+function outsidePeople(now){
+ if(!outsideRoute){
+  let cells=spatial(false),allowed=new Set(),starts=[];
+  for(let z=0;z<W;z++)for(let x=0;x<W;x++){
+   let o=cells[z*W+x],kind=o&&getItem(o.id)?.[7];
+   if(GID==='city'?kind==='road':(!o&&x>=15&&x<=29&&z>=21&&z<=30))allowed.add(z*W+x);
+  }
+  starts=[...allowed];outsideRoute={allowed,agents:starts.length?Array.from({length:Math.min(5,starts.length)},(_,i)=>({path:[starts[Math.floor(i*starts.length/5)]],start:now,seed:i+1})):[]};
+ }
+ let {allowed,agents}=outsideRoute;if(!agents.length)return [];
+ function route(start,end){
+  let q=[start],prev=new Map([[start,-1]]);
+  for(let i=0;i<q.length;i++){let v=q[i];if(v===end)break;let x=v%W,z=Math.floor(v/W);
+   for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){let nx=x+dx,nz=z+dz,n=nz*W+nx;
+    if(nx>=0&&nz>=0&&nx<W&&nz<W&&allowed.has(n)&&!prev.has(n)){prev.set(n,v);q.push(n)}
+   }
+  }
+  if(!prev.has(end))return [start];let out=[];for(let v=end;v!==-1;v=prev.get(v))out.push(v);return out.reverse();
+ }
+ return agents.map(a=>{
+  let t=Math.max(0,(now-a.start)/1800);
+  if(t>=a.path.length-1&&now>=(a.retry||0)){
+   let last=a.path[a.path.length-1],dest=startsForRoute(allowed,a.seed++);
+   a.path=route(last,dest);a.start=now;a.retry=a.path.length<2?now+2500:0;t=0;
+  }
+  let k=Math.min(Math.floor(t),a.path.length-1),v=a.path[k],n=a.path[Math.min(k+1,a.path.length-1)],f=t-Math.floor(t);
+  return coords(v%W+(n%W-v%W)*f+.5,Math.floor(v/W)+(Math.floor(n/W)-Math.floor(v/W))*f+.5);
+ });
+}
+function startsForRoute(allowed,seed){let arr=[...allowed];return arr[(seed*47+Math.floor(seed/4))%arr.length]}
+const roomRoutes=new Map();
+function roomPeople(now){
+ let arr=objects(true),cells=spatial(true),route=roomRoutes.get(activeRoom);
+ if(!route||route.arr!==arr||route.len!==arr.length){
+  let free=[];for(let z=0;z<ROOMZ;z++)for(let x=0;x<ROOMX;x++)if(!cells[z*ROOMX+x])free.push(z*ROOMX+x);
+  route={arr,len:arr.length,free,agents:[]};roomRoutes.set(activeRoom,route);
+ }
+ if(route.free.length<2)return [];
+ function path(start,end){
+  let q=[start],prev=new Map([[start,-1]]);
+  for(let i=0;i<q.length;i++){let v=q[i];if(v===end)break;let x=v%ROOMX,z=Math.floor(v/ROOMX);
+   for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){let nx=x+dx,nz=z+dz,n=nz*ROOMX+nx;
+    if(nx>=0&&nz>=0&&nx<ROOMX&&nz<ROOMZ&&!cells[n]&&!prev.has(n)){prev.set(n,v);q.push(n)}
+   }
+  }
+  if(!prev.has(end))return [start];let out=[];for(let v=end;v!==-1;v=prev.get(v))out.push(v);return out.reverse();
+ }
+ if(!route.agents.length)for(let i=0;i<Math.min(5,route.free.length);i++){
+  let a=route.free[(i*13+3)%route.free.length];route.agents.push({path:[a],step:0,start:now,seed:i*17+1});
+ }
+ return route.agents.map(a=>{
+  let t=Math.max(0,(now-a.start)/1150);
+  if(t>=a.path.length-1&&now>=(a.retry||0)){
+   let current=a.path[a.path.length-1],dest=route.free[(a.seed*23+Math.floor(now/5000))%route.free.length];
+   if(GID==='market'){
+    let targets=arr.filter(o=>a.seed%3===0?o.id==='checkout':['fruit','shelf','cold','bread'].includes(o.id)),target=targets[a.seed%Math.max(1,targets.length)];
+    if(target){let [ww,dd]=dimensions(getItem(target.id,true),target.rot||0);
+     let near=route.free.filter(v=>{let x=v%ROOMX,z=Math.floor(v/ROOMX);return x>=target.x-1&&x<=target.x+ww&&z>=target.z-1&&z<=target.z+dd});
+     if(near.length)dest=near[a.seed%near.length];
+    }
+   }
+   a.path=path(current,dest);a.start=now;a.retry=a.path.length<2?now+2500:0;t=0;a.seed++;
+  }
+  let k=Math.min(Math.floor(t),a.path.length-1),v=a.path[k],n=a.path[Math.min(k+1,a.path.length-1)],f=t-Math.floor(t);
+  let x=v%ROOMX+(n%ROOMX-v%ROOMX)*f,z=Math.floor(v/ROOMX)+(Math.floor(n/ROOMX)-Math.floor(v/ROOMX))*f;
+  return coords(x+.5,z+.5,true);
+ });
+}
 let movingBuffer=null,movingCount=0,peopleBuffer=null,peopleCount=0;
 function initMoving(){
  if(GID==='airport'){verts=[];groundPlane(0,0);let data=new Float32Array(verts);movingCount=data.length/6;movingBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,movingBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)}
  verts=[];person(0,0,'#548bb0');let data=new Float32Array(verts);peopleCount=data.length/6;peopleBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,peopleBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);verts=[];
 }
 
+document.body.dataset.world=GID;
+if(GID!=='football'){
+ let nav=document.getElementById('worldNav');
+ let entries=GID==='city'?[['Beheer','Gemeente'],['Personeel','Personeel'],['Meldingen','Bewoners']]:
+ GID==='market'?[['Beheer','Voorraad'],['Ontgrendelen','Producten'],['Personeel','Medewerkers']]:
+ [['Beheer','Vluchtoperaties'],['Personeel','Grondploeg'],['Ontgrendelen','Uitbreiding']];
+ nav.innerHTML=entries.map(([key,label])=>'<button data-panel="'+key+'">'+label+'</button>').join('');
+ nav.hidden=false;
+}
+
 const G=GAMES[GID],$=id=>document.getElementById(id);
 document.documentElement.style.setProperty('--accent',G.accent);
-let serial=1000,activeRoom=null,tool='build',selected='',rot=0,showGrid=true,panel='',paused=false,speed=1,keys={},toastTimer;
+let serial=1000,activeRoom=null,tool='build',selected='',rot=0,showGrid=false,panel='',paused=false,speed=1,keys={},toastTimer;
 const id=()=>String(++serial),money=n=>'€ '+Math.round(n).toLocaleString('nl-NL'),num=n=>Math.round(n).toLocaleString('nl-NL');
 function fresh(){
  let objects=G.initial.map(([a,x,z])=>({id:a,x,z,uid:id(),rot:0}));
@@ -331,12 +610,33 @@ function progress(){let l=1,x=state.xp;while(l<200&&x>=threshold(l)){x-=threshol
 function roomBuilding(){return state.objects.find(o=>o.uid===activeRoom)}
 function objects(inside=!!activeRoom){return inside?roomFor(roomBuilding()).objects:state.objects}
 function dimensions(it,r){return r%2?[it[5],it[4]]:[it[4],it[5]]}
-function occupied(x,z,inside=!!activeRoom,ignore=null){return objects(inside).some(o=>{if(o.uid===ignore)return false;let it=getItem(o.id,inside);if(!it)return false;let [w,d]=dimensions(it,o.rot||0);return x>=o.x&&z>=o.z&&x<o.x+w&&z<o.z+d})}
-function at(x,z,inside=!!activeRoom){return objects(inside).find(o=>{let it=getItem(o.id,inside);if(!it)return false;let [w,d]=dimensions(it,o.rot||0);return x>=o.x&&z>=o.z&&x<o.x+w&&z<o.z+d})}
+
+let spatialCache=new Map();
+function invalidateSpatial(){spatialCache.clear();roomRoutes.clear();outsideRoute=null}
+function spatial(inside){
+ let arr=objects(inside),cached=spatialCache.get(arr);
+ if(cached&&cached.length===arr.length)return cached.cells;
+ let width=inside?ROOMX:W,height=inside?ROOMZ:W,cells=new Array(width*height);
+ for(let o of arr){let it=getItem(o.id,inside);if(!it)continue;let [w,d]=dimensions(it,o.rot||0);
+  for(let z=o.z;z<o.z+d;z++)for(let x=o.x;x<o.x+w;x++)if(x>=0&&z>=0&&x<width&&z<height)cells[z*width+x]=o;
+ }
+ spatialCache.set(arr,{length:arr.length,cells});return cells;
+}
+function at(x,z,inside=!!activeRoom){
+ let w=inside?ROOMX:W,h=inside?ROOMZ:W;
+ if(x<0||z<0||x>=w||z>=h)return null;
+ return spatial(inside)[Math.floor(z)*w+Math.floor(x)]||null;
+}
+function occupied(x,z,inside=!!activeRoom,ignore=null){let o=at(x,z,inside);return !!o&&o.uid!==ignore}
+function walkable(x,z,inside){
+ let w=inside?ROOMX:W,h=inside?ROOMZ:W;if(x<0||z<0||x>=w||z>=h)return false;
+ let o=at(x,z,inside);if(!o)return true;
+ return !inside&&['road','taxi','parking','runway','pitch','park'].includes(getItem(o.id)?.[7]);
+}
 function canPlace(it,x,z,r,inside){let [w,d]=dimensions(it,r),mx=inside?ROOMX:W,mz=inside?ROOMZ:W;if(x<0||z<0||x+w>mx||z+d>mz)return false;for(let i=0;i<w;i++)for(let j=0;j<d;j++)if(occupied(x+i,z+j,inside))return false;return true}
 function enter(o){if(!o||activeRoom)return;let it=getItem(o.id);if(!it||!['terminal','store','town','school','office','club','hospital','depot','gate','stadium','hangar'].includes(it[7]))return toast('Dit object heeft geen toegankelijke binnenruimte.');
  seedRoom(o);activeRoom=o.uid;cam.fp=false;cam.target=[0,0,0];cam.dist=34;cam.tilt=.88;cam.yaw=.65;tool='build';selected=listItems(true)[0][0];panel='';dirty=true;refresh();toast('Binnenruimte geopend. Kies Lopen om rond te kijken.')}
-function exitRoom(){activeRoom=null;cam.fp=false;cam.target=[0,0,0];cam.dist=70;cam.tilt=.82;tool='build';selected=listItems(false)[0][0];panel='';dirty=true;refresh()}
+function exitRoom(){document.body.classList.remove('walking');document.getElementById('cameraPad').classList.remove('open');activeRoom=null;cam.fp=false;cam.target=[0,0,0];cam.dist=70;cam.tilt=.82;tool='build';selected=listItems(false)[0][0];panel='';dirty=true;refresh()}
 function stats(){
  let cap=0,maint=0,commercial=0;for(let o of state.objects){let it=getItem(o.id);if(!it)continue;cap+=it[8]||0;maint+=Math.max(8,Math.round(it[3]*.0015));if(!['house','town','road','tree','park','school','runway','taxi','parking','pitch'].includes(it[7]))commercial+=it[8]||0}
  let staff=state.staff.reduce((a,b)=>a+b,0),wages=state.staff.reduce((a,b,i)=>a+b*(120+i*45),0);
@@ -372,6 +672,12 @@ function renderPanel(){let el=$('panel');el.hidden=!panel;if(!panel)return;let h
  const card=(title,body)=>'<div class="pCard"><h3>'+title+'</h3>'+body+'</div>';
  const btn=(act,label,extra='')=>'<button data-act="'+act+'" '+extra+'>'+label+'</button>';
  if(GID==='football'&&['Team','Transfers','Wedstrijden'].includes(panel))h=footballPanel(panel);
+ if(GID==='football'&&panel==='Stadion'){
+ let stadiums=state.objects.filter(o=>['stadium','stand','pitch'].includes(getItem(o.id)?.[7]));
+ h=card('Stadionbezoek','<p>Bekijk het veld, de tribunes en de trainingsvelden. Uitbreidingen zijn optioneel.</p>')+
+ stadiums.map(o=>{let it=getItem(o.id);return card(it[2]+' '+it[1],'<p>Kavel '+o.x+' · '+o.z+' · uitbreiding '+(o.upgrade||0)+'/5</p>'+btn('visit:'+o.uid,'Bekijk in 3D')+' '+btn('upgrade:'+o.uid,'Breid uit · '+money(Math.round(it[3]*.5)),(o.upgrade||0)>=5?'disabled':''))}).join('')+
+ card('Nieuw bouwen',btn('stadiumBuild','Open bouwmodus'));
+ }
  if(panel==='Overzicht'){
  let vals=[['Dagopbrengst',money(a.revenue)],['Onderhoud',money(a.maint)],['Lonen',money(a.wages)],['Resultaat',money(a.net)],['Personeel',a.staff],['Capaciteit',num(a.cap)]];
  h=card('Financiën',vals.map(([k,v])=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>').join(''));
@@ -399,6 +705,18 @@ function renderPanel(){let el=$('panel');el.hidden=!panel;if(!panel)return;let h
  $('panelTitle').textContent=panel;$('panelBody').innerHTML=h;
 }
 function action(v){let [a,b]=v.split(':'),i=+b;
+ if(a==='visit'){
+ let o=state.objects.find(o=>o.uid===b);if(!o)return;
+ let it=getItem(o.id),[w,d]=dimensions(it,o.rot||0),[x,z]=coords(o.x+w/2,o.z+d/2);
+ cam.fp=false;cam.target=[x,0,z];cam.dist=25;cam.tilt=.78;panel='';renderPanel();return;
+ }
+ if(a==='stadiumBuild'){panel='';document.body.classList.add('clubBuild');renderPanel();renderDock();return}
+ if(a==='lineup'&&GID==='football'){
+  footballState();let valid=b.startsWith('base')&&+b.slice(4)<BASE_SQUAD.length||b.startsWith('sign')&&state.players.includes(+b.slice(4));
+  if(!valid)return;
+  if(state.lineup.includes(b))state.lineup=state.lineup.filter(k=>k!==b);
+  else if(state.lineup.length<11)state.lineup.push(b);else return toast('Haal eerst een speler uit de basis.');
+ }
  if(a==='hire'){let cost=(120+i*45)*3;if(state.cash<cost)return toast('Onvoldoende budget.');state.cash-=cost;state.staff[i]++;log(G.staff[i]+' aangenomen.')}
  if(a==='fire'&&state.staff[i])state.staff[i]--;
  if(a==='outreach'){if(state.cash<800)return toast('Onvoldoende budget.');state.cash-=800;state.trust=Math.min(100,state.trust+5);state.xp+=12;log('Bewonersflyers verspreid.')}
@@ -420,31 +738,60 @@ function action(v){let [a,b]=v.split(':'),i=+b;
  refresh();
 }
 
-function walkToggle(){cam.fp=!cam.fp;if(cam.fp){let p=activeRoom?[0,1.65,ROOMZ*RT/2-2]:[cam.target[0],1.65,cam.target[2]];if(!activeRoom){let [cx,cz]=coords(W/2+p[0]/T,W/2+p[2]/T);let gx=Math.floor((cx+W*T/2)/T),gz=Math.floor((cz+W*T/2)/T),found=false;
+function walkToggle(){cam.fp=!cam.fp;document.body.classList.toggle('walking',cam.fp);if(mobileMode)document.getElementById('cameraPad').classList.toggle('open',cam.fp);if(cam.fp){let p=activeRoom?[0,1.65,ROOMZ*RT/2-2]:[cam.target[0],1.65,cam.target[2]];if(!activeRoom){let [cx,cz]=coords(W/2+p[0]/T,W/2+p[2]/T);let gx=Math.floor((cx+W*T/2)/T),gz=Math.floor((cz+W*T/2)/T),found=false;
  for(let r=0;r<12&&!found;r++)for(let dx=-r;dx<=r&&!found;dx++)for(let dz=-r;dz<=r&&!found;dz++){let x=gx+dx,z=gz+dz;if(x<1||z<1||x>=W-1||z>=W-1)continue;let o=at(x,z,false);if(!o||['road','taxi','parking','runway','pitch'].includes(getItem(o.id)?.[7])){let [a,b]=coords(x+.5,z+.5);p=[a,1.65,b];found=true}}}
+ if(activeRoom){let found=false;for(let z=ROOMZ-1;z>=0&&!found;z--)for(let x=Math.floor(ROOMX/2);x<ROOMX&&!found;x++)if(walkable(x,z,true)){let [a,b]=coords(x+.5,z+.5,true);p=[a,1.65,b];found=true}}
  cam.pos=p;cam.look=Math.PI;cam.pitch=0} else {cam.target=[cam.pos[0],0,cam.pos[2]];cam.dist=activeRoom?30:55;cam.tilt=.82}dirty=true;$('crosshair').hidden=!cam.fp;refreshHUD();toast(cam.fp?'Loopmodus · WASD en sleep om rond te kijken.':'Overzichtsmodus')}
 function moveCamera(dt){
  let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
  if(!f&&!r)return;let speed=(keys.ShiftLeft||keys.ShiftRight?2.3:1)*(cam.fp?5:cam.dist*.34)*dt;
  if(cam.fp){let dx=(Math.sin(cam.look)*f-Math.cos(cam.look)*r)*speed,dz=(Math.cos(cam.look)*f+Math.sin(cam.look)*r)*speed;
- let limX=activeRoom?ROOMX*RT/2-.5:W*T/2-1,limZ=activeRoom?ROOMZ*RT/2-.5:W*T/2-1;
- function clear(x,z){if(Math.abs(x)>limX||Math.abs(z)>limZ)return false;let gx=Math.floor((x+limX+.5)/(activeRoom?RT:T)),gz=Math.floor((z+limZ+.5)/(activeRoom?RT:T));return !occupied(gx,gz)}
+
+ let inside=!!activeRoom,tw=inside?RT:T,ox=inside?ROOMX*RT/2:W*T/2,oz=inside?ROOMZ*RT/2:W*T/2;
+ function clear(x,z){
+  for(let [rx,rz] of [[-.24,-.24],[.24,-.24],[-.24,.24],[.24,.24],[0,0]]){
+   if(!walkable(Math.floor((x+rx+ox)/tw),Math.floor((z+rz+oz)/tw),inside))return false;
+  }return true
+ }
  if(clear(cam.pos[0]+dx,cam.pos[2]))cam.pos[0]+=dx;if(clear(cam.pos[0],cam.pos[2]+dz))cam.pos[2]+=dz;
  }else{let dx=(-Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*r)*speed,dz=(-Math.cos(cam.yaw)*f-Math.sin(cam.yaw)*r)*speed,lim=activeRoom?20:95;cam.target[0]=Math.max(-lim,Math.min(lim,cam.target[0]+dx));cam.target[2]=Math.max(-lim,Math.min(lim,cam.target[2]+dz))}
 }
-let pointer=null,wasDrag=false,pendingTouch=null;
+
+let pointer=null,wasDrag=false,pendingTouch=null,activePointers=new Map(),pinch=null;
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,button:e.button};wasDrag=false;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{
- if(pointer){let dx=e.clientX-pointer.lastX,dy=e.clientY-pointer.lastY;if(Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>4)wasDrag=true;
- if(wasDrag){if(cam.fp){cam.look-=dx*.006;cam.pitch=Math.max(-1.35,Math.min(1.35,cam.pitch-dy*.006))}
- else if(pointer.button===2||pointer.button===1||e.shiftKey){let m=cam.dist*.0018;cam.target[0]-=basis.right[0]*dx*m+basis.up[0]*dy*m;cam.target[2]-=basis.right[2]*dx*m+basis.up[2]*dy*m}
- else{cam.yaw-=dx*.006;cam.tilt=Math.max(.15,Math.min(1.48,cam.tilt+dy*.006))}}
- pointer.lastX=e.clientX;pointer.lastY=e.clientY;
- }else{let c=pick(e.clientX,e.clientY);hoverCell=c;$('coordinates').textContent=c?'Kavel '+c.x+' · '+c.z:'Vrij zicht';}
+canvas.addEventListener('pointerdown',e=>{
+ activePointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);
+ if(activePointers.size>1){let [a,b]=[...activePointers.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),angle:Math.atan2(b[1]-a[1],b[0]-a[0])};pointer=null;wasDrag=true;return}
+ pointer={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,button:e.button,touchPan:e.pointerType==='touch'&&!cam.fp};wasDrag=false;
 });
-canvas.addEventListener('pointerup',e=>{if(pointer&&!wasDrag&&pointer.button===0){let hit=tool!=='build'?hitObject(e.clientX,e.clientY):null;let c=hit?{x:hit.x,z:hit.z}:pick(e.clientX,e.clientY);if(c){if(e.pointerType==='touch'&&tool==='build'){pendingTouch=c;document.getElementById('touchPosition').textContent='Kavel '+c.x+' · '+c.z;document.getElementById('touchConfirm').hidden=false}else place(c.x,c.z)}}pointer=null});
-canvas.addEventListener('pointercancel',()=>pointer=null);
+canvas.addEventListener('pointermove',e=>{
+ if(activePointers.has(e.pointerId))activePointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pinch&&activePointers.size>=2){
+  let [a,b]=[...activePointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  if(!cam.fp&&d>8&&pinch.d>8){cam.dist=Math.max(activeRoom?8:12,Math.min(activeRoom?75:240,cam.dist*pinch.d/d));cam.yaw+=angle-pinch.angle}
+  pinch={d,angle};return;
+ }
+ if(pointer&&pointer.id===e.pointerId){
+  let dx=e.clientX-pointer.lastX,dy=e.clientY-pointer.lastY;
+  if(Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>5)wasDrag=true;
+  if(wasDrag){
+   if(cam.fp){cam.look-=dx*.006;cam.pitch=Math.max(-1.35,Math.min(1.35,cam.pitch-dy*.006))}
+   else if(pointer.touchPan||pointer.button===2||pointer.button===1||e.shiftKey){let m=cam.dist*.0018;cam.target[0]-=basis.right[0]*dx*m+basis.up[0]*dy*m;cam.target[2]-=basis.right[2]*dx*m+basis.up[2]*dy*m}
+   else{cam.yaw-=dx*.006;cam.tilt=Math.max(.15,Math.min(1.48,cam.tilt+dy*.006))}
+  }
+  pointer.lastX=e.clientX;pointer.lastY=e.clientY;
+ }else if(e.pointerType==='mouse'){let c=pick(e.clientX,e.clientY);hoverCell=c;$('coordinates').textContent=c?'Kavel '+c.x+' · '+c.z:'Vrij zicht'}
+});
+canvas.addEventListener('pointerup',e=>{
+ activePointers.delete(e.pointerId);
+ if(pinch){if(activePointers.size<2){pinch=null;pointer=null}return}
+ if(pointer&&pointer.id===e.pointerId&&!wasDrag&&pointer.button===0){
+  let hit=tool!=='build'?hitObject(e.clientX,e.clientY):null,c=hit?{x:hit.x,z:hit.z}:pick(e.clientX,e.clientY);
+  if(c){if(e.pointerType==='touch'&&tool==='build'){pendingTouch=c;$('touchPosition').textContent='Kavel '+c.x+' · '+c.z;$('touchConfirm').hidden=false}else place(c.x,c.z)}
+ }
+ pointer=null;
+});
+canvas.addEventListener('pointercancel',e=>{activePointers.delete(e.pointerId);pointer=null;pinch=null});
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(!cam.fp)cam.dist=Math.max(activeRoom?8:12,Math.min(activeRoom?75:240,cam.dist*Math.exp(e.deltaY*.001)))},{passive:false});
 window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.repeat)return;
  if(e.code==='KeyH')document.body.classList.toggle('focus');if(e.code==='KeyF')walkToggle();if(e.code==='KeyR'){rot=(rot+1)%4;toast('Rotatie '+rot*90+'°')}
@@ -458,7 +805,7 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
  if(d.act){action(d.act);return}
  if(d.ui){switch(d.ui){
  case 'walk':walkToggle();break;
- case 'build':tool='build';renderDock();refreshHUD();break;
+ case 'build':if(GID==='football'&&b.closest('#footballNav'))document.body.classList.toggle('clubBuild');tool='build';renderDock();refreshHUD();break;
  case 'inspect':tool='inspect';refreshHUD();renderDock();toast('Klik op een object om het te beheren.');break;
  case 'demolish':tool='demolish';refreshHUD();renderDock();break;
  case 'rotate':rot=(rot+1)%4;toast('Rotatie '+rot*90+'°');break;
@@ -488,7 +835,7 @@ function hitObject(cx,cy){
 }
 let labelTime=0;
 function updateLabels(now){
- if(now-labelTime<180)return;labelTime=now;let inside=!!activeRoom,host=$('labels'),w=canvas.clientWidth,h=canvas.clientHeight,entries=[];
+ if(now-labelTime<(mobileMode?500:180))return;labelTime=now;let inside=!!activeRoom,host=$('labels'),w=canvas.clientWidth,h=canvas.clientHeight,entries=[];
  for(let o of objects(inside)){let it=getItem(o.id,inside);if(!it)continue;
  let [cw,cd]=dimensions(it,o.rot||0),[x,z]=coords(o.x,o.z,inside),t=inside?RT:T,kind=it[7];
  if(!inside&&!['town','school','terminal','tower','stadium','club','runway','store','office','control','gate','hospital','depot'].includes(kind))continue;
@@ -523,17 +870,21 @@ const BASE_SQUAD=[
 ];
 function footballState(){
  state.matchRecords??=[];state.opponents??={};state.pending??=null;state.wins??=0;
+ state.lineup??=BASE_SQUAD.map((_,i)=>'base'+i);
 }
 function footballPanel(name){
  footballState();
  const card=(title,body)=>'<div class="pCard"><h3>'+title+'</h3>'+body+'</div>';
  const button=(act,label,disabled=false)=>'<button data-act="'+act+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+
  if(name==='Team'){
-  let team=[...BASE_SQUAD,...state.players.map(i=>[PLAYERS[i][0],PLAYERS[i][1],70+i*2])];
-  return card('Selectie · '+team.length+' spelers','<div class="line"><span>Gemiddelde kracht</span><b>'+Math.round(team.reduce((a,p)=>a+p[2],0)/team.length)+'</b></div>')+
-  card('Teamoverzicht',team.map(([n,pos,r])=>'<div class="squadRow"><span><b>'+n+'</b><small>'+pos+'</small></span><span class="rating">'+r+'</span></div>').join(''))+
-  card('Trainersstaf','<div class="line"><span>Hoofdcoaches</span><b>'+state.staff[0]+'</b></div><p>Coaches verbeteren de wedstrijdkansen.</p>'+button('hire:0','Coach huren · '+money(360)));
+  let roster=BASE_SQUAD.map(([n,pos,r],i)=>['base'+i,n,pos,r]).concat(state.players.map(i=>['sign'+i,PLAYERS[i][0],PLAYERS[i][1],70+i*2]));
+  let starters=roster.filter(p=>state.lineup.includes(p[0])),avg=starters.length?Math.round(starters.reduce((a,p)=>a+p[3],0)/starters.length):0;
+  return card('Wedstrijdselectie · '+starters.length+'/11','<p>Gemiddelde kracht: <b>'+avg+'</b>. Kies eerst een speler uit de basis om ruimte te maken voor een wissel.</p>')+
+  card('Spelers & opstelling',roster.map(([key,n,pos,r])=>'<div class="squadRow"><span><b>'+n+'</b><small>'+pos+' · '+(state.lineup.includes(key)?'Basis':'Wissel')+'</small></span><span class="rating">'+r+'</span>'+button('lineup:'+key,state.lineup.includes(key)?'Naar wissel':'In basis')+'</div>').join(''))+
+  card('Trainersstaf','<div class="line"><span>Hoofdcoaches</span><b>'+state.staff[0]+'</b></div><p>Coaches ondersteunen de wedstrijdvoorbereiding.</p>'+button('hire:0','Coach huren · '+money(360)));
  }
+
  if(name==='Transfers')return card('Transfermarkt','<p>Onderteken spelers voor je selectie. Hun kracht telt mee tijdens wedstrijden.</p>'+PLAYERS.map(([n,pos,c],i)=>'<div class="squadRow"><span><b>'+n+'</b><small>'+pos+' · kracht '+(70+i*2)+'</small></span>'+button('player:'+i,state.players.includes(i)?'Getekend':money(c),state.players.includes(i))+'</div>').join(''));
  if(name==='Wedstrijden'){
   let p=state.pending;
@@ -549,6 +900,7 @@ function footballPanel(name){
 function startFootballMatch(stake=0){
  footballState();if(state.pending)return toast('Er loopt al een wedstrijd.');
  if(!Number.isFinite(stake)||stake<0||state.cash<stake)return toast('Onvoldoende spelbudget.');
+ if(state.lineup.length<11)return toast('Vul eerst de basisopstelling aan tot 11 spelers.');
  let opponents=['SV Rivierstad','VV Oranjepark','Sportclub Duinwijk','FC Noordhaven'].filter(n=>n!==['FC Noordhaven','SV Rivierstad','VV Oranjepark','Sportclub Duinwijk'][state.club]);
  let opponent=opponents[state.round%opponents.length],balance=state.opponents[opponent]??150000;
  if(stake>balance)return toast('De tegenstander heeft onvoldoende spelbudget.');
@@ -558,7 +910,9 @@ function startFootballMatch(stake=0){
 function footballMinute(){
  if(GID!=='football'||paused||!state.pending)return;
  let p=state.pending;p.minute=Math.min(90,p.minute+10);
- let strength=Math.min(.25,state.players.length*.018+state.staff[0]*.012);
+ let ratings=state.lineup.map(k=>k.startsWith('base')?BASE_SQUAD[+k.slice(4)]?.[2]||60:70+(+k.slice(4))*2);
+ let avg=ratings.reduce((a,b)=>a+b,0)/Math.max(1,ratings.length);
+ let strength=Math.max(-.1,Math.min(.25,(avg-63)*.012+state.staff[0]*.012));
  if(Math.random()<.22+strength+(state.tactic===1?.035:0))p.home++;
  if(Math.random()<.23-(state.tactic===2?.045:0))p.away++;
  if(p.minute>=90){
@@ -574,17 +928,11 @@ function footballMinute(){
  }
  save();refreshHUD();if(panel==='Wedstrijden')renderPanel();
 }
-function initFootball(){if(GID!=='football')return;footballState();setInterval(footballMinute,1000)}
+function initFootball(){if(GID!=='football')return;footballState();$('footballNav').hidden=false;document.body.classList.add('footballMode');setInterval(footballMinute,1000)}
 
 initMoving();refresh();initFootball();if(GID==='market'){enter(state.objects.find(o=>o.id==='store'));if(activeRoom)walkToggle()}requestAnimationFrame(frame);
 $('fold').addEventListener('click',()=>{$('dock').classList.toggle('collapsed');$('fold').textContent=$('dock').classList.contains('collapsed')?'⌃':'⌄'});
 </script>
-<button class="touchCamera" id="cameraToggle" type="button">Camera</button>
-<div class="cameraPad hud" id="cameraPad">
-<button data-key="KeyW" aria-label="Vooruit">↑</button><button data-key="KeyA" aria-label="Links">←</button><button data-key="KeyD" aria-label="Rechts">→</button>
-<button data-key="KeyS" aria-label="Achteruit">↓</button><button data-zoom="0.8" aria-label="Inzoomen">+</button><button data-zoom="1.25" aria-label="Uitzoomen">−</button>
-</div>
-<div class="touchConfirm hud" id="touchConfirm" hidden><span id="touchPosition"></span><button id="touchCancel">Annuleer</button><button id="touchPlace">Plaats</button></div>
 
 <script>
 (()=>{const body=document.body, dock=document.getElementById('dock'),menu=document.getElementById('compactMenu'),build=document.getElementById('compactBuild'),pad=document.getElementById('cameraPad');
